@@ -75,11 +75,19 @@ class TableManager{
         let t = this.#templateCell.content.cloneNode('true')
         let cellEl = t.querySelector(".cell-el");
 
-        cellEl.style.backgroundColor = color
+        
         cellEl.style.gridColumn = pCol
         cellEl.style.gridRow = pRow
         t.querySelector(".atomic_number").textContent = atomic_number
         t.querySelector(".symbol").textContent = symbol
+
+        if(!status) {
+            cellEl.classList.add('lock-cell')
+            cellEl.style.backgroundColor = `color-mix(in srgb, ${color}, black 70%)`;
+        }
+        else{
+            cellEl.style.backgroundColor = color
+        }
         
         this.#cellBox.append(t)
     }
