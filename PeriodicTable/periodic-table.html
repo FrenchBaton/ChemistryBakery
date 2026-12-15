@@ -4,13 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/PeriodicTable/periodic-table-style.css">
 </head>
 <body>
-    <div id="periodic-table">
+    <template id="template-cell">
+        <div class="cell-el">
+            <p class="atomic_number"></p>
+            <h1 class="symbol"></h1>
+        </div>
+    </template>
+    <div id="periodic-table-box">
 
     </div>
     <script src="/js/dataManager.js"></script>
+    <script src="/js/tableManager.js"></script>
     <script src="/js/displayPeriodicTable.js"></script>
 </body>
 </html>

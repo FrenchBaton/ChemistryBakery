@@ -24,7 +24,7 @@ class DataManager{
     return fetch('https://api.periodictableofelements.org/elements/')
       .then(r => r.json())
       .then(data => {
-        console.log(data)
+        //console.log(data)
         this.#atoms = data
     });
   }
@@ -36,19 +36,18 @@ class DataManager{
   }
 
   async open(){
-    console.log("open")
+    console.log("DataManager: open")
     this.#atoms = JSON.parse(localStorage.getItem('atoms'))
     this.#atomsInf = JSON.parse(localStorage.getItem('atomsInf'))
     
     if ((this.#atoms == undefined)/*||((this.#atomsInf == undefined))*/) {
-      console.log("#getFromApiAll")
+      console.log("DataManager: getFromApi")
       
       await this.#getFromApiAll()
       this.#fillAtomInfo()
       this.save()
     }
-    console.log("all is nice")
-    console.log("cur data:", this.#atoms)
+    console.log("DataManager: all datas here")
   }
   
   save(){
@@ -56,13 +55,13 @@ class DataManager{
     localStorage.setItem('atomsInf', JSON.stringify(this.#atomsInf))
   }
   showConsole(){
-    console.log("cur atoms in DataManager:",this.#atoms)
+    console.log("DataManager:",this.#atoms)
   }
   
   getVisualAll(){
     let allVisData = []
     this.#atoms.forEach(atom => {
-      allVisData.push(this.#rawCreator.getRawAtomData(atom))
+      allVisData.push(this.#rawCreator.getRawVisualCell(atom))
     });
     return allVisData
   }
