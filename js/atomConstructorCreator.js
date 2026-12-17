@@ -2,6 +2,11 @@ class Nucleus{
     #protons
     #neutrons
 
+    constructor(){
+        this.#protons = 0
+        this.#neutrons = 0
+    }
+
     addProton(){
         this.#protons++
     }
@@ -19,12 +24,13 @@ class EnergyLevel{
     #electrons
     #max
     constructor(num){
+        this.#electrons = 0
         this.#max = this.#calcEnergyLevelMax(num)
-        console.log("EnergyLevel: new lvl, max electrons: "+ this.#max)
+        console.log(`EnergyLevel: new lvl(${num}), max electrons: ${this.#max}`)
     }
 
     #calcEnergyLevelMax(num) {
-        return (Math.pow(2,num) * 2)
+        return (Math.pow(num,2) * 2)
     }
 
     addElectron(){
@@ -48,22 +54,31 @@ class EnergyLevel{
 class AtomData{
     #atomic_number
     #neutrons
-    #group_number
+    #electrons
+    #isotope
+    // #stability
+    #charge
 
-    constructor(nucleus, energyLevels){
-        this.#atomic_number = nucleus.protons
-        this.#neutrons = nucleus.neutrons
+    constructor(values){
+        let {atomic_number,neutrons,electrons,charge,isotope} = values
+        
+        this.#atomic_number = atomic_number
+        this.#neutrons = neutrons
+        this.#electrons = electrons
+        this.#charge = charge
+        this.#isotope = isotope
+        // this.#stability = 
     }
 }
 
 class AtomCreator{
     #nucleus
-    #nucleusStatus
+    #nucleusLock
     #energyLevels
 
     constructor(){
         this.#energyLevels = []
-        this.#nucleusStatus = false
+        this.#nucleusLock = false
         this.#nucleus = new Nucleus
     }
 
@@ -89,14 +104,14 @@ class AtomCreator{
     }
 
     endNucleus(){
-        this.#nucleusStatus = true
+        this.#nucleusLock = true
     }
     isNucleusReady(){
-        return this.#nucleusStatus
+        return this.#nucleusLock
     }
 
     getAtomData(){
-        return new AtomData(this.#nucleus,this.#energyLevels)
+        return new AtomData(aCalc.calc(this.#nucleus,this.#energyLevels))
     }
 
     showConsole(){

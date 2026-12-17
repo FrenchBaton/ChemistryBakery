@@ -6,14 +6,39 @@ class AtomDataChecker{
 }
 
 class NucleusStatusChecker{
-    isStably(Nucleus): bool
-    countStablyProtons(Nucleus): uint
+    isStably(Nucleus){
+        return false
+    }
+    countStablyProtons(Nucleus){
+        return 0
+    }
 }
 
 class EnergyLevelCalc{
-
+    calc(energyLevels){
+        let electrons = 0
+        energyLevels.forEach(lvl => {
+            electrons += lvl.electrons
+        });
+        return electrons
+    }
 }
 
 class AtomCalc{
-    findAtom(RawAtomData, AtomData): bool
+    #energyLvlCalc
+    constructor(){
+        this.#energyLvlCalc = new EnergyLevelCalc
+    }
+    calc(nucleus, energyLevels){
+        let {protons,neutrons} = nucleus.rezalt
+        let electrons = this.#energyLvlCalc.calc(energyLevels)
+        let isotope = {mass:(protons+neutrons),num:protons}
+        let charge = (protons - electrons)
+
+        return {atomic_number:protons,neutrons:neutrons,electrons:electrons,charge:charge,isotope:isotope}
+    }
+    // findAtom(RawAtomData, AtomData): bool
 }
+let aCalc = new AtomCalc
+let adChecker = new AtomDataChecker
+let nsChecker = new NucleusStatusChecker

@@ -3,6 +3,7 @@ class AtomConstructorInterface{
     #addNeutronBut
     #addElectronBut
     #buildNucleusBut
+    #resultBut
     #acg
     #ac
 
@@ -14,6 +15,7 @@ class AtomConstructorInterface{
         this.#addNeutronBut = document.getElementById('add-neutron')
         this.#addElectronBut = document.getElementById('add-electron')
         this.#buildNucleusBut = document.getElementById('build-nucleus')
+        this.#resultBut = document.getElementById('result')
         this.#acg = acg
         this.#ac = ac
 
@@ -35,6 +37,7 @@ class AtomConstructorInterface{
         this.#addElectronBut.addEventListener('click', ()=> this.#addElectron())
         this.#addProtonBut.addEventListener('click', ()=> this.#addProton())
         this.#buildNucleusBut.addEventListener('click', ()=> this.#buildNucleus())
+        this.#resultBut.addEventListener('click', ()=> this.#showResult())
 
         this.#testLogs.addEventListener('click', ()=> this.#showLogs()) // -------tmp
     }
@@ -42,17 +45,14 @@ class AtomConstructorInterface{
     #addNeutron(){
         this.#acg.addNeutron()
         this.#ac.addNeutron()
-        this.#ac.showConsole()
     }
     #addElectron(){
         this.#acg.addElectron()
         this.#ac.addElectron()
-        this.#ac.showConsole()
     }
     #addProton(){
         this.#acg.addProton()
         this.#ac.addProton()
-        this.#ac.showConsole()
     }
     #buildNucleus(){
         this.#ac.endNucleus()
@@ -60,8 +60,10 @@ class AtomConstructorInterface{
         this.#acg.setNucleusStatus(this.#ac.isNucleusReady())
     }
     #showLogs(){
-        
         this.#ac.showConsole()
+    }
+    #showResult(){
+        console.log(this.#ac.getAtomData())
     }
 }
 
