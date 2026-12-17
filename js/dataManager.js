@@ -57,7 +57,14 @@ class DataManager{
   showConsole(){
     console.log("DataManager:",this.#atoms)
   }
-  
+  setTStatusInfo(atomic_number){
+    let upd = this.#atomsInf.findIndex(inf => inf.atomic_number === atomic_number)
+    // console.log(atomic_number)
+    // console.log(upd)
+    this.#atomsInf[upd].status = true
+    this.save()
+    console.log("DataManager: update status info:",this.#atomsInf[upd])
+  }
   getVisualAll(){
     let allVisData = []
     this.#atoms.forEach(atom => {

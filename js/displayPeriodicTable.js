@@ -5,3 +5,9 @@ dm.ready.then(() => {
   tm.uploadCells(dm.getVisualAll())
   tm.renderCells(dm.getAtomInfoAll())
 });
+
+window.addEventListener('storage', (e) =>{
+  if(e.key == atomsInf){
+    tm.renderCells(dm.getAtomInfoAll())
+  }
+});

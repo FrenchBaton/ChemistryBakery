@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/AtomConstructor/atom-constructor-style.css">
+</head>
+<body>
+    <template id="electron-template"><div class="electron el">e</div></template>
+    <template id="neutron-template"><div class="neutron el">n</div></template>
+    <template id="proton-template"><div class="proton el">p</div></template>
+    
+    
+
+    <div class="center-box">
+        <div id="test-display-constructor" class="box">
+            <p>nucleus-box : <span id="nucleus-status" class="num">FALSE</span></p>
+            <div id="nucleus-box" class="box">
+            </div>
+            <p>electrons-box</p>
+            <div id="electrons-box" class="box">
+            </div>
+        </div>
+        <div id="info-box" class="box">
+            <p>protons: <span id="p-num" class="num">N</span></p>
+            <p>neutrons: <span id="n-num" class="num">N</span></p>
+            <p>electrons: <span id="e-num" class="num">N</span></p>
+        </div>
+        <div id="button-box" class="box">
+            <button id="add-proton">add-proton</button>
+            <button id="add-neutron">add-neutron</button>
+            <button id="build-nucleus">build-nucleus</button>
+            <!-- <button id="add-electrical-lvl">add-electrical-lvl</button> -->
+            <button id="add-electron">add-electron</button>
+            <button id="test-logs">show logs</button>
+        </div>
+    </div>
+    
+    
+    <script src="/js/dataManager.js"></script>
+    <script src="/js/atomConstructorGraphics.js"></script>
+    <script src="/js/atomConstructorCreator.js"></script>
+    <script src="/js/atomConstructorInterface.js"></script>
+</body>
+</html>

@@ -112,4 +112,3 @@ class TableManager{
         console.log("TableManager: upload cells finish")
     }
 }
-
