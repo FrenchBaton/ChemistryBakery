@@ -113,6 +113,10 @@ class AtomCreator{
     getAtomData(){
         return new AtomData(aCalc.calc(this.#nucleus,this.#energyLevels))
     }
+    
+    getForShow(){
+        return aCalc.calcForShow(this.#nucleus,this.#energyLevels)
+    }
 
     showConsole(){
         console.log("AtomCreator: energyLevels: ",this.#energyLevels)

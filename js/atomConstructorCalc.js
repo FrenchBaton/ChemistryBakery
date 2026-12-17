@@ -38,6 +38,11 @@ class AtomCalc{
         return {atomic_number:protons,neutrons:neutrons,electrons:electrons,charge:charge,isotope:isotope}
     }
     // findAtom(RawAtomData, AtomData): bool
+    calcForShow(nucleus, energyLevels){
+        let {protons,neutrons} = nucleus.rezalt
+        let electrons = this.#energyLvlCalc.calc(energyLevels)
+        return {p:protons, n:neutrons, e:electrons}
+    }
 }
 let aCalc = new AtomCalc
 let adChecker = new AtomDataChecker

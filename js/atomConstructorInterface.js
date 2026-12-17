@@ -64,6 +64,7 @@ class AtomConstructorInterface{
     }
     #showResult(){
         console.log(this.#ac.getAtomData())
+        this.#acg.showInfo(this.#ac.getForShow())
     }
 }
 

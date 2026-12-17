@@ -46,7 +46,7 @@ class AtomConstructorGraphics{
         div.append(el)
     }
 
-    showInfo(p, n, e){
+    showInfo({p, n, e}){
         this.#infoBox.querySelector('#p-num').textContent = p
         this.#infoBox.querySelector('#n-num').textContent = n
         this.#infoBox.querySelector('#e-num').textContent = e
