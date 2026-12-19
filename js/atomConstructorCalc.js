@@ -1,17 +1,17 @@
 class AtomDataChecker{
-    isValid(atomData){
+    async getResult(atomData){
         let symb = (dm.getVisual(atomData.atomic_number)).symbol
         console.log(symb)
 
         if (!symb) {return false}
 
         let pseService = new PSEInfoService(symb)
-        pseService.ready.then(() => {
-            let [p, n, e] = [atomData.atomic_number,atomData.neutrons, atomData.electrons]
-            console.log({p, n, e})
-            console.log(pseService.getInfo({p, n, e}))
-        });
-        return true
+
+        await pseService.ready;
+        let { atomic_number: p, neutrons: n, electrons: e } = atomData;
+        console.log("getResult",{p, n, e})
+        console.log("getResult",pseService.getInfo({p, n, e}))
+        return pseService.getInfo({p, n, e})
     }
 }
 
@@ -52,6 +52,12 @@ class AtomCalc{
         let {protons,neutrons} = nucleus.rezalt
         let electrons = this.#energyLvlCalc.calc(energyLevels)
         return {p:protons, n:neutrons, e:electrons}
+    }
+
+    async calcIsotope(atomData){
+        let inf = await adChecker.getResult(atomData)
+        console.log("calcIsotope", inf)
+        return inf
     }
 }
 let aCalc = new AtomCalc

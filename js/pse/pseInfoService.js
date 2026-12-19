@@ -18,6 +18,7 @@ class PSEInfoService{
         .then(data => {
             this.#inf = data.elements[symb]
             console.log("PSEInfoService: ",this.#inf)
+            return this.#inf
         });
     }
 

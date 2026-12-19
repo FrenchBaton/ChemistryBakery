@@ -62,9 +62,11 @@ class AtomConstructorInterface{
     #showLogs(){
         this.#ac.showConsole()
     }
-    #showResult(){
+    async #showResult(){
+        let isotope = await this.#ac.getResult();
         console.log(this.#ac.getAtomData())
         this.#acg.showInfo(this.#ac.getInPNE())
+        this.#acg.showResult(isotope)
     }
 }
 

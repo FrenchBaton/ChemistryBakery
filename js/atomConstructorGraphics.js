@@ -8,6 +8,8 @@ class AtomConstructorGraphics{
     #infoBox
     #nucleusStatus
 
+    #infoBoxResult
+
 
     constructor(){
         this.#elTempl = document.getElementById('electron-template')
@@ -19,6 +21,8 @@ class AtomConstructorGraphics{
 
         this.#infoBox = document.getElementById('info-box')
         this.#nucleusStatus = document.getElementById('nucleus-status')
+        
+        this.#infoBoxResult = document.getElementById('info-box-result')
     }
 
     #addElement(el_value){
@@ -50,6 +54,19 @@ class AtomConstructorGraphics{
         this.#infoBox.querySelector('#p-num').textContent = p
         this.#infoBox.querySelector('#n-num').textContent = n
         this.#infoBox.querySelector('#e-num').textContent = e
+    }
+
+    showResult(isotope){
+        if (!isotope) {
+            this.#infoBoxResult.querySelector('#stable').textContent = "Не найдено";
+            this.#infoBoxResult.querySelector('#name').textContent = "Не найдено";
+            return;
+        }
+        // console.log("showResult",isotope)
+        // console.log("showResult",isotope.stable)
+        // console.log("showResult",isotope.id)
+        this.#infoBoxResult.querySelector('#stable').textContent = isotope.stable
+        this.#infoBoxResult.querySelector('#name').textContent = isotope.id
     }
 
     setNucleusStatus(status){

@@ -112,13 +112,20 @@ class AtomCreator{
 
     getAtomData(){
         let ad = new AtomData(aCalc.calc(this.#nucleus,this.#energyLevels))
-        let adChecker = new AtomDataChecker
-        adChecker.isValid(ad)
+        // let adChecker = new AtomDataChecker
+        // adChecker.isValid(ad)
         return ad
     }
     
     getInPNE(){
         return aCalc.calcInPNE(this.#nucleus,this.#energyLevels)
+    }
+
+    async getResult(){
+        let ad = this.getAtomData()
+        let res = await aCalc.calcIsotope(ad)
+        console.log(res)
+        return res
     }
 
     showConsole(){
