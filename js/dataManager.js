@@ -6,6 +6,7 @@ class RawCreator{
 
   getRawVisualCell(atom){
     let {category_color, symbol, grid_row, grid_column, atomic_number} = atom
+    // console.log(atom)
     return {category_color:category_color, symbol:symbol, grid_row:grid_row, grid_column:grid_column, atomic_number:atomic_number}
   }
 }
@@ -72,8 +73,12 @@ class DataManager{
     });
     return allVisData
   }
+  getVisual(atomic_number){
+    let atom = this.#atoms.find(item => item.atomic_number == atomic_number)
+    return this.#rawCreator.getRawVisualCell(atom)
+  }
   getAtomData(atomic_number){
-    let atom = this.#atomsInf.find(item => item.atomic_number == atomic_number)
+    let atom = this.#atoms.find(item => item.atomic_number == atomic_number)
     return this.#rawCreator.getRawAtomData(atom)
   }
   getAtomInfo(atomic_number){

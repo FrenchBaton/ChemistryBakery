@@ -1,7 +1,17 @@
 class AtomDataChecker{
     isValid(atomData){
+        let symb = (dm.getVisual(atomData.atomic_number)).symbol
+        console.log(symb)
 
-        return false
+        if (!symb) {return false}
+
+        let pseService = new PSEInfoService(symb)
+        pseService.ready.then(() => {
+            let [p, n, e] = [atomData.atomic_number,atomData.neutrons, atomData.electrons]
+            console.log({p, n, e})
+            console.log(pseService.getInfo({p, n, e}))
+        });
+        return true
     }
 }
 
@@ -38,7 +48,7 @@ class AtomCalc{
         return {atomic_number:protons,neutrons:neutrons,electrons:electrons,charge:charge,isotope:isotope}
     }
     // findAtom(RawAtomData, AtomData): bool
-    calcForShow(nucleus, energyLevels){
+    calcInPNE(nucleus, energyLevels){
         let {protons,neutrons} = nucleus.rezalt
         let electrons = this.#energyLvlCalc.calc(energyLevels)
         return {p:protons, n:neutrons, e:electrons}

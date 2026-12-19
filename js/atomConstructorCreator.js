@@ -52,21 +52,21 @@ class EnergyLevel{
 }
 
 class AtomData{
-    #atomic_number
-    #neutrons
-    #electrons
-    #isotope
+    atomic_number
+    neutrons
+    electrons
+    isotope
     // #stability
-    #charge
+    charge
 
     constructor(values){
         let {atomic_number,neutrons,electrons,charge,isotope} = values
         
-        this.#atomic_number = atomic_number
-        this.#neutrons = neutrons
-        this.#electrons = electrons
-        this.#charge = charge
-        this.#isotope = isotope
+        this.atomic_number = atomic_number
+        this.neutrons = neutrons
+        this.electrons = electrons
+        this.charge = charge
+        this.isotope = isotope
         // this.#stability = 
     }
 }
@@ -111,11 +111,14 @@ class AtomCreator{
     }
 
     getAtomData(){
-        return new AtomData(aCalc.calc(this.#nucleus,this.#energyLevels))
+        let ad = new AtomData(aCalc.calc(this.#nucleus,this.#energyLevels))
+        let adChecker = new AtomDataChecker
+        adChecker.isValid(ad)
+        return ad
     }
     
-    getForShow(){
-        return aCalc.calcForShow(this.#nucleus,this.#energyLevels)
+    getInPNE(){
+        return aCalc.calcInPNE(this.#nucleus,this.#energyLevels)
     }
 
     showConsole(){
