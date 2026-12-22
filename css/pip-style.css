@@ -1,0 +1,97 @@
+.helper-box{
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0s linear 0s;
+
+    bottom: 22px;
+    position: absolute;
+    z-index: 10;
+    margin-right: 22px;
+}
+
+.helper-box.is-hidden {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s cubic-bezier(0.4, 0, 1, 1),
+    transform 0.2s cubic-bezier(0.4, 0, 1, 1),
+    visibility 0s linear 0.2s;
+}
+
+/* [hidden]{
+    display: none;
+} */
+
+.helper-box-content{
+    width: fit-content;
+    padding: 1em;
+    
+
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 20px;
+
+    background-color: #ffffff48;
+    box-shadow: 0px 0px 15px #ffffff48;
+    border-radius: 20px;
+}
+
+.pip-box{
+    height: 220px;
+    width: 220px;
+}
+.pip-box img{
+    width: 100%;
+    height: 100%;
+}
+
+.massage-icon{
+    height: 50px;
+    width: 50px;
+    position: absolute;
+    top: -15px;
+    right: -15px;
+
+}
+.massage-icon img{
+    width: 100%;
+    height: 100%;
+}
+
+.dop-info{
+    color: #909091;
+    font-size: small;
+    text-align: end;
+    margin-top: 0.5em;
+    font-weight: bold;
+}
+
+.message-box{
+    background-color: #FFFFFF;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.338);
+    padding: 1em;
+    border-radius: 15px;
+    position: relative;
+    width: 30%;
+    /* aspect-ratio: 1/1 ; */
+    margin-bottom: 50px;
+}
+
+.message-box .name{
+    position: absolute;
+    top: -1em;
+    background-color: #FFF;
+    padding: 0.2em;
+    border-radius: 20%;
+    left: 10px;
+    font-weight: bolder;
+}

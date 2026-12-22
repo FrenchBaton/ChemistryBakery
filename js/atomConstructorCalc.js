@@ -49,8 +49,11 @@ class AtomCalc{
     }
     // findAtom(RawAtomData, AtomData): bool
     calcInPNE(nucleus, energyLevels){
-        let {protons,neutrons} = nucleus.rezalt
-        let electrons = this.#energyLvlCalc.calc(energyLevels)
+        if(nucleus){ let {protons,neutrons} = nucleus.rezalt }
+        else { let {protons,neutrons} = [0,0] }
+        if(energyLevels){ let electrons = this.#energyLvlCalc.calc(energyLevels) }
+        else { let electrons = 0 }
+        
         return {p:protons, n:neutrons, e:electrons}
     }
 

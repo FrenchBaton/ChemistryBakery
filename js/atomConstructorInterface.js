@@ -85,14 +85,17 @@ class AtomConstructorInterface{
     #addNeutron(){
         // this.#acg.addNeutron()
         this.#ac.addNeutron()
+        this.#acg.showInfo(this.#ac.getInPNE())
     }
     #addElectron(){
         // this.#acg.addElectron()
         this.#ac.addElectron()
+        this.#acg.showInfo(this.#ac.getInPNE())
     }
     #addProton(){
         // this.#acg.addProton()
         this.#ac.addProton()
+        this.#acg.showInfo(this.#ac.getInPNE())
     }
     #buildNucleus(){
         this.#ac.endNucleus()

@@ -1,31 +1,27 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="/style.css">
+    <title>ChemistryBakery — Профиль</title>
+
+    <link rel="stylesheet" href="/css/home-style.css">
     <link rel="stylesheet" href="/css/common.css">
-    <link rel="stylesheet" href="/PeriodicTable/periodic-table-style.css">
 </head>
 <body>
-    <template id="template-cell">
-        <div class="cell-el">
-            <p class="atomic_number"></p>
-            <h1 class="symbol"></h1>
-        </div>
-    </template>
 
-    <div class="app-shell">
-        <!-- Левая панель навигации -->
-        <nav class="side-nav" aria-label="Основная навигация">
+<div class="app-shell">
+
+    <!-- Боковая навигация -->
+    <nav class="side-nav" aria-label="Основная навигация"> 
             <div class="brand-logo">◎ ChemistryBakery</div>
 
             <ul class="nav-list">
                 <li>
-                    <a href="/home.html" class="nav-link is-active" aria-current="page">
+                    <a href="/home.html" class="nav-link is-active"  aria-current="page">
                         <span class="nav-icon" aria-hidden="true">⌂</span>
-                        <span>Дом</span>
+                        <span>Главная</span>
                     </a>
                 </li>
                 <li>
@@ -47,24 +43,494 @@
                     </a>
                 </li> -->
             </ul>
-        </nav>
+    </nav>
 
-        <div class="app-layout">
-            <!-- Верхняя шапка -->
-            <header class="page-header">
-                <h1 class="page-title">Дом</h1>
-            </header>
+    <!-- Основное содержимое -->
+    <main class="app-layout">
 
-            
+        <!-- Шапка -->
+        <header class="page-header">
+            <div>
+                <span class="page-overline">CHEMISTRYBAKERY / PROFILE</span>
+                <h1 class="page-title">Мой профиль</h1>
+            </div>
 
-        </div>
-    </div>
+            <div class="header-user">
+                <div class="header-avatar">U</div>
+                <span class="header-user-name">Мой аккаунт</span>
+            </div>
+        </header>
 
+        <!-- Приветствие -->
+        <section class="welcome-section">
 
+            <div class="welcome-content">
+                <span class="welcome-label">ТВОЁ ПРОСТРАНСТВО ДЛЯ ЗНАНИЙ</span>
 
-    <!-- <script src="/js/dataManager.js"></script>
-    <script src="/js/tableManager.js"></script>
-    <script src="/js/progressManager.js"></script>
-    <script src="/js/displayPeriodicTable.js"></script> -->
+                <h2>Привет, <span>исследователь!</span> 👋</h2>
+
+                <p>
+                    Рады видеть тебя снова!
+                    Продолжай открывать удивительный мир химии
+                    и пополнять свою коллекцию знаний.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">
+                <div class="decoration-circle circle-one"></div>
+                <div class="decoration-circle circle-two"></div>
+                <span class="decoration-atom">⚛</span>
+                <span class="decoration-star star-one">✦</span>
+                <span class="decoration-star star-two">✧</span>
+            </div>
+
+        </section>
+
+        <!-- Основной блок профиля -->
+        <section class="profile-grid">
+
+            <!-- Данные пользователя -->
+            <article class="card profile-card">
+
+                <div class="card-heading">
+                    <div>
+                        <span class="section-overline">PERSONAL INFORMATION</span>
+                        <h2>Мои данные</h2>
+                    </div>
+
+                    <div class="card-heading-icon">♙</div>
+                </div>
+
+                <form class="profile-form">
+
+                    <div class="form-group">
+                        <label for="user-name">Имя пользователя</label>
+
+                        <input
+                            type="text"
+                            id="user-name"
+                            name="username"
+                            placeholder="Введите своё имя"
+                            value=""
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-email">Электронная почта</label>
+
+                        <input
+                            type="email"
+                            id="user-email"
+                            name="email"
+                            value="user@example.com"
+                            readonly
+                        >
+
+                        <span class="input-hint">
+                            <span class="status-dot"></span>
+                            Почта привязана к аккаунту
+                        </span>
+                    </div>
+
+                    <button type="button" class="edit-button">
+                        Изменить имя <span>↗</span>
+                    </button>
+
+                </form>
+
+            </article>
+
+            <!-- Прогресс таблицы -->
+            <article class="card progress-card">
+
+                <div class="card-heading">
+                    <div>
+                        <span class="section-overline">YOUR PROGRESS</span>
+                        <h2>Мои достижения</h2>
+                    </div>
+
+                    <div class="card-heading-icon purple-icon">✧</div>
+                </div>
+
+                <div class="progress-content">
+
+                    <div class="progress-circle"
+                         style="--progress: 68%;">
+
+                        <div class="progress-circle-inner">
+                            <strong>68%</strong>
+                            <span>изучено</span>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-info">
+                        <h3>Таблица Менделеева</h3>
+
+                        <p>
+                            Ты уже познакомился с большей частью
+                            химических элементов!
+                        </p>
+
+                        <div class="progress-numbers">
+                            <strong>78</strong>
+                            <span>из 118 элементов</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div class="progress-bar-fill"
+                                 style="width: 68%;"></div>
+                        </div>
+
+                        <span class="progress-footnote">
+                            Осталось открыть ещё 40 элементов
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="progress-bottom">
+                    <span>✦ Продолжай в том же духе!</span>
+                    <span class="progress-bottom-decoration">✧</span>
+                </div>
+
+            </article>
+
+        </section>
+
+        <!-- Статистика -->
+        <section class="statistics-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-overline">YOUR ACTIVITY</span>
+                    <h2>Статистика обучения</h2>
+                </div>
+
+                <span class="statistics-period">За всё время</span>
+            </div>
+
+            <div class="statistics-grid">
+
+                <article class="card stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-purple">⚛</div>
+                        <span class="stat-decoration">✧</span>
+                    </div>
+
+                    <strong class="stat-value">78</strong>
+                    <span class="stat-label">Изучено элементов</span>
+                    <span class="stat-description">
+                        В таблице Менделеева
+                    </span>
+                </article>
+
+                <article class="card stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-pink">✓</div>
+                        <span class="stat-decoration">✧</span>
+                    </div>
+
+                    <strong class="stat-value">120</strong>
+                    <span class="stat-label">Выполнено заданий</span>
+                    <span class="stat-description">
+                        Отличная работа!
+                    </span>
+                </article>
+
+                <article class="card stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-yellow">◷</div>
+                        <span class="stat-decoration">✧</span>
+                    </div>
+
+                    <strong class="stat-value">12.5</strong>
+                    <span class="stat-label">Часов обучения</span>
+                    <span class="stat-description">
+                        Время, проведённое за учёбой
+                    </span>
+                </article>
+
+                <article class="card stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon stat-green">◆</div>
+                        <span class="stat-decoration">✧</span>
+                    </div>
+
+                    <strong class="stat-value">8</strong>
+                    <span class="stat-label">Получено наград</span>
+                    <span class="stat-description">
+                        Твои достижения
+                    </span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Продолжить обучение -->
+        <section class="learning-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-overline">KEEP LEARNING</span>
+                    <h2>Продолжить обучение</h2>
+                </div>
+            </div>
+
+            <article class="card learning-card">
+
+                <div class="learning-content">
+
+                    <span class="learning-label">
+                        <span class="learning-dot"></span>
+                        ТВОЙ СЛЕДУЮЩИЙ ШАГ
+                    </span>
+
+                    <h2>Таблица Менделеева</h2>
+
+                    <p>
+                        Продолжай знакомиться с химическими элементами,
+                        изучай их свойства и открывай новые возможности.
+                    </p>
+
+                    <div class="learning-progress">
+
+                        <div class="learning-progress-info">
+                            <span>Твой прогресс</span>
+                            <strong>68%</strong>
+                        </div>
+
+                        <div class="learning-progress-track">
+                            <div class="learning-progress-fill"
+                                 style="width: 68%;"></div>
+                        </div>
+
+                    </div>
+
+                    <a href="/PeriodicTable/periodic-table.html"
+                       class="continue-button">
+                        Продолжить изучение
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <!-- Декоративное изображение таблицы -->
+                <div class="learning-visual">
+
+                    <div class="visual-caption">
+                        <span>PERIODIC TABLE</span>
+                        <span>01 — 118</span>
+                    </div>
+
+                    <div class="mini-periodic-table">
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 1; grid-row: 1;">
+                            <small>1</small><strong>H</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 18; grid-row: 1;">
+                            <small>2</small><strong>He</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 1; grid-row: 2;">
+                            <small>3</small><strong>Li</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 2; grid-row: 2;">
+                            <small>4</small><strong>Be</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 13; grid-row: 2;">
+                            <small>5</small><strong>B</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 14; grid-row: 2;">
+                            <small>6</small><strong>C</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 15; grid-row: 2;">
+                            <small>7</small><strong>N</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 16; grid-row: 2;">
+                            <small>8</small><strong>O</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 17; grid-row: 2;">
+                            <small>9</small><strong>F</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 18; grid-row: 2;">
+                            <small>10</small><strong>Ne</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 1; grid-row: 3;">
+                            <small>11</small><strong>Na</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 2; grid-row: 3;">
+                            <small>12</small><strong>Mg</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 13; grid-row: 3;">
+                            <small>13</small><strong>Al</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 14; grid-row: 3;">
+                            <small>14</small><strong>Si</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 15; grid-row: 3;">
+                            <small>15</small><strong>P</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 16; grid-row: 3;">
+                            <small>16</small><strong>S</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 17; grid-row: 3;">
+                            <small>17</small><strong>Cl</strong>
+                        </div>
+
+                        <div class="element-cell element-active"
+                             style="grid-column: 18; grid-row: 3;">
+                            <small>18</small><strong>Ar</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 1; grid-row: 4;">
+                            <small>19</small><strong>K</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 2; grid-row: 4;">
+                            <small>20</small><strong>Ca</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 3; grid-row: 4;">
+                            <small>21</small><strong>Sc</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 4; grid-row: 4;">
+                            <small>22</small><strong>Ti</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 5; grid-row: 4;">
+                            <small>23</small><strong>V</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 6; grid-row: 4;">
+                            <small>24</small><strong>Cr</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 7; grid-row: 4;">
+                            <small>25</small><strong>Mn</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 8; grid-row: 4;">
+                            <small>26</small><strong>Fe</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 9; grid-row: 4;">
+                            <small>27</small><strong>Co</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 10; grid-row: 4;">
+                            <small>28</small><strong>Ni</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 11; grid-row: 4;">
+                            <small>29</small><strong>Cu</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 12; grid-row: 4;">
+                            <small>30</small><strong>Zn</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 13; grid-row: 4;">
+                            <small>31</small><strong>Ga</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 14; grid-row: 4;">
+                            <small>32</small><strong>Ge</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 15; grid-row: 4;">
+                            <small>33</small><strong>As</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 16; grid-row: 4;">
+                            <small>34</small><strong>Se</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 17; grid-row: 4;">
+                            <small>35</small><strong>Br</strong>
+                        </div>
+
+                        <div class="element-cell element-muted"
+                             style="grid-column: 18; grid-row: 4;">
+                            <small>36</small><strong>Kr</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="visual-footer">
+                        <span><i class="legend-active"></i> Изучено</span>
+                        <span><i class="legend-muted"></i> Остальные элементы</span>
+                    </div>
+
+                </div>
+
+                <div class="learning-decoration learning-decoration-one"></div>
+                <div class="learning-decoration learning-decoration-two"></div>
+
+            </article>
+
+        </section>
+
+        <!-- Подвал -->
+        <footer class="page-footer">
+            <span>© 2026 ChemistryBakery</span>
+            <span>Создавай. Изучай. Открывай. ✦</span>
+        </footer>
+
+    </main>
+
+</div>
+
 </body>
 </html>

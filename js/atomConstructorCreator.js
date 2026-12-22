@@ -137,6 +137,7 @@ class AtomCreator{
     }
     
     getInPNE(){
+        const aCalc = new AtomCalc
         return aCalc.calcInPNE(this.#nucleus,this.#energyLevels)
     }
 
