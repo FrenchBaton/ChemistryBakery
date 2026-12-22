@@ -51,6 +51,10 @@ class AtomCell{
     get atomic_number(){
         return this.#atomic_number
     }
+
+    get info(){
+        return {atomic_number:this.#atomic_number, visual: this.#visual.get}
+    }
 }
 
 
@@ -65,6 +69,22 @@ class TableManager{
         this.#cellBox = document.getElementById("periodic-table-box")
         this.#templateCell = document.getElementById("template-cell")
         //this.#lockColor = rgba(0, 0, 0, 0.23);
+    }
+
+    #showInfoEl(info, data){
+        let atomic_number = info.atomic_number
+        let [color, symbol] = info.visual
+        document.querySelector('#selected-element-number').textContent = atomic_number
+        document.querySelector('#selected-element-tile').style.backgroundColor = color
+        document.querySelector('#selected-element-symbol').textContent = symbol
+
+        document.querySelector('#selected-element-name-en').textContent = data.name
+
+        document.querySelector('#selected-atomic-number').textContent = atomic_number
+        document.querySelector('#selected-atomic-mass').textContent = data.atomic_mass
+        document.querySelector('#selected-element-group').textContent = data.category
+        document.querySelector('#selected-element-period').textContent = data.period
+
     }
 
     #visualizeCell(cell,status){
@@ -88,6 +108,8 @@ class TableManager{
         else{
             cellEl.style.backgroundColor = color
         }
+
+        cellEl.addEventListener('pointerenter', ()=>this.#showInfoEl(cell.info, dm.getAtomData(atomic_number)))
         
         this.#cellBox.append(t)
     }

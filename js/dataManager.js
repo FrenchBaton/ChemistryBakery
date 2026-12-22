@@ -1,7 +1,7 @@
 class RawCreator{
   getRawAtomData(atom){
-    let {period, atomic_mass, atomic_number} = atom
-    return {period:period, atomic_mass:atomic_mass, atomic_number:atomic_number}
+    let {period, atomic_mass, atomic_number, name, category} = atom
+    return {period:period, atomic_mass:atomic_mass, atomic_number:atomic_number, name:name, category:category}
   }
 
   getRawVisualCell(atom){

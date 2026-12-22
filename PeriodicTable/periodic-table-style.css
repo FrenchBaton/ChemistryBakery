@@ -374,7 +374,7 @@ body {
     top: 5px;
     left: 7px;
     font-size: 9px;
-    color: var(--muted-text, #89919a);
+    color: var(--muted-text, #343537);
 }
 
 .element-name-wrap {
