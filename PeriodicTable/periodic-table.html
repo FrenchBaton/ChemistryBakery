@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/common.css">
     <link rel="stylesheet" href="/PeriodicTable/periodic-table-style.css">
 </head>
 <body>
@@ -14,9 +15,78 @@
             <h1 class="symbol"></h1>
         </div>
     </template>
-    <div id="periodic-table-box">
 
+    <div class="app-shell">
+        <!-- Левая панель навигации -->
+        <nav class="side-nav" aria-label="Основная навигация">
+            <div class="brand-logo">◎ ChemistryBakery</div>
+
+            <ul class="nav-list">
+                <li>
+                    <a href="/home.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">⌂</span>
+                        <span>Дом</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/AtomConstructor/atom-constructor-3d.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">⚛</span>
+                        <span>Атомный конструктор</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/PeriodicTable/periodic-table.html" class="nav-link is-active" aria-current="page">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Таблица</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/museum.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">❖</span>
+                        <span>Музей знаний</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="app-layout">
+            <!-- Верхняя шапка -->
+            <header class="page-header">
+                <h1 class="page-title">Периодическая таблица</h1>
+            </header>
+
+            <!-- Основная рабочая область -->
+            <main class="table-page">
+
+                <!-- Левая часть -->
+                <section class="table-content">
+
+                    <!-- Периодическая таблица -->
+                    <div class="table-box">
+                        <div id="periodic-table-box"></div>
+                    </div>
+
+                    <!-- Нижний блок для будущего содержимого -->
+                    <div class="table-bottom">
+                        <!-- Здесь позже будет дополнительная информация -->
+                    </div>
+
+                </section>
+
+                <!-- Правый сайдбар -->
+                <aside class="table-sidebar">
+                    <div class="sidebar-info">
+                        <!-- Здесь будет общая информация об элементе -->
+                    </div>
+                </aside>
+
+            </main>
+
+        </div>
     </div>
+
+
+
     <script src="/js/dataManager.js"></script>
     <script src="/js/tableManager.js"></script>
     <script src="/js/progressManager.js"></script>

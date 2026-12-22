@@ -1,44 +1,529 @@
-html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+.quick-elements {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
+.el-chip {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #E5E8EF;
+    background: #FFFFFF;
+    color: #5C6478;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.el-chip:hover {
+    border-color: #C7CEDD;
+    color: #1D2230;
+}
+
+.el-chip.is-active {
+    background: #1E2235;
+    border-color: #1E2235;
+    color: #FFFFFF;
+}
+
+/* Основная сетка: сцена + правая колонка */
 .constructor {
     display: flex;
-    width: 100%;
-    height: 100vh;
+    flex: 1;
+    min-height: 0;
+    gap: 24px;
 }
 
-.particle-panel {
-    width: 180px;
+/* 3D-сцена */
+#scene-container {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: radial-gradient(circle at 50% 45%, #24263B 0%, #161827 100%);
+    box-shadow: 0 12px 32px rgba(22, 24, 39, 0.14);
+}
+
+#scene-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Плашка поверх 3D-сцены */
+.scene-overlay-card {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    background: rgba(34, 37, 56, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    color: #FFFFFF;
+    pointer-events: none;
+}
+
+.overlay-symbol {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.overlay-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.overlay-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.overlay-name {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.overlay-meta {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+    letter-spacing: 0.02em;
+}
+
+/* Бейджи статуса */
+.status-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.status-badge.is-dark {
+    background: rgba(105, 198, 178, 0.18);
+    color: #7BE0CB;
+}
+
+.status-badge.is-mint {
+    background: #E8F7F2;
+    color: #218E70;
+}
+
+/* Правая колонка */
+.right-column {
+    width: 340px;
     flex-shrink: 0;
-    padding: 15px;
-    background: #252525;
-    color: white;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+.panel,
+.particle-panel {
+    background: #FFFFFF;
+    border-radius: 22px;
+    border: 1px solid #EAECEF;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.card-label,
+.particle-panel h3 {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #8A92A6;
+}
+
+.panel h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1D2230;
+    margin-bottom: 16px;
+}
+
+/* Три плитки: Z, A, Заряд */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.stat-box {
+    background: #F8F9FB;
+    border: 1px solid #ECEEF2;
+    border-radius: 14px;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #8A92A6;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1D2230;
+}
+
+/* Кнопка сохранения */
+.btn-save {
+    width: 100%;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 14px;
+    background: #1E2235;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-save:hover {
+    background: #2A2F49;
+}
+
+.btn-save:active {
+    transform: scale(0.99);
+}
+
+.btn-icon {
+    color: #F4C95D;
+    font-size: 12px;
+}
+
+.panel-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #8A92A6;
+    text-align: center;
+}
+
+/* Карточка частиц */
+.particle-panel {
+    gap: 12px;
+    flex: 1;
+}
+
+.btn-clear {
+    border: none;
+    background: none;
+    color: #7B849B;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.btn-clear:hover {
+    color: #1D2230;
 }
 
 .particle-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border: 1px solid #ECEEF2;
+    border-radius: 16px;
+    background: #FFFFFF;
     user-select: none;
     -webkit-user-select: none;
     cursor: grab;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.particle-preview canvas {
+.disable{
+    background: #dfdfdf ;
+    
+}
+
+.particle-item:hover {
+    border-color: #CBD2DF;
+    box-shadow: 0 4px 12px rgba(31, 36, 48, 0.05);
+}
+
+.particle-item:active {
+    cursor: grabbing;
+}
+
+.particle-preview,
+#electron-preview {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.particle-preview canvas,
+#electron-preview canvas {
     pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
 }
 
-#scene-container {
+.particle-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     flex: 1;
     min-width: 0;
-    position: relative;
+}
+
+.particle-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1D2230;
+}
+
+.particle-name small {
+    font-weight: 500;
+    color: #8A92A6;
+    margin-left: 2px;
+}
+
+.particle-desc {
+    font-size: 11px;
+    color: #8A92A6;
+}
+
+/* Кнопки - / число / + */
+.particle-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.ctrl-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid #E5E8EF;
+    background: #FFFFFF;
+    color: #1D2230;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ctrl-btn:hover {
+    background: #F3F5F9;
+    border-color: #CBD2DF;
+}
+
+.ctrl-count {
+    min-width: 18px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1D2230;
+}
+
+/* Нижняя плашка этапов сборки поверх канваса */
+.scene-stepper-bar {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 8px 10px 8px 8px;
+    background: rgba(16, 19, 34, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(7, 9, 18, 0.45);
+}
+
+.stepper-steps {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.step-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.03);
+    color: rgba(255, 255, 255, 0.58);
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.step-pill:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.step-pill.is-active {
+    background: linear-gradient(90deg, #5B46B8 0%, #6D4EC7 100%);
+    border-color: rgba(167, 139, 250, 0.45);
+    color: #FFFFFF;
+    box-shadow: 0 4px 16px rgba(109, 78, 199, 0.42);
+}
+
+.step-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.step-pill.is-active .step-num {
+    background: rgba(255, 255, 255, 0.22);
+    color: #FFFFFF;
+}
+
+.step-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.22;
+    white-space: nowrap;
+}
+
+.step-chevron {
+    font-size: 15px;
+    line-height: 1;
+    opacity: 0.45;
+    margin-left: 2px;
+}
+
+.step-pill.is-active .step-chevron {
+    opacity: 0.9;
+}
+
+/* Правый блок статуса в нижней плашке */
+.stepper-feedback {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-right: 4px;
+    flex-shrink: 0;
+}
+
+.stepper-feedback-text {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #6CE5C2;
+    white-space: nowrap;
+}
+
+.stepper-check-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #84DEC2;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 14px rgba(132, 222, 194, 0.35);
+}
+
+/* @media (max-width: 1100px) {
+    .scene-stepper-bar {
+        flex-wrap: wrap;
+        border-radius: 22px;
+        gap: 10px;
+    }
+
+    .stepper-steps {
+        flex-wrap: wrap;
+    }
+} */
+
+/* Конструктор должен помещаться в экран */
+body {
+    height: 100vh;
     overflow: hidden;
 }
 
-#scene-container canvas {
-    display: block;
+.app-shell {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.side-nav {
+    height: 100vh;
+    min-height: 0;
+}
+
+.app-layout {
+    height: 100vh;
+    min-height: 0;
+    overflow: hidden;
 }

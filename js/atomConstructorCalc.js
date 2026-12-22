@@ -55,11 +55,9 @@ class AtomCalc{
     }
 
     async calcIsotope(atomData){
+        const adChecker = new AtomDataChecker
         let inf = await adChecker.getResult(atomData)
-        console.log("calcIsotope", inf)
+        console.log("AtomCalc: calcIsotope", inf)
         return inf
     }
 }
-let aCalc = new AtomCalc
-let adChecker = new AtomDataChecker
-let nsChecker = new NucleusStatusChecker

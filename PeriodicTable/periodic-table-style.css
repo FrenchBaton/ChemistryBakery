@@ -1,16 +1,183 @@
-#periodic-table-box{
+/* ========================================
+   РАЗМЕР СТРАНИЦЫ — БЕЗ ПРОКРУТКИ
+======================================== */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+.app-shell {
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.app-layout {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
+    padding: 16px 24px;
+}
+
+/* ========================================
+   ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ
+======================================== */
+
+.table-page {
     display: grid;
-    grid-template-columns: repeat(18,1fr);
-    grid-template-rows: repeat(9,1fr);
-    gap: 1em;
+    grid-template-columns: minmax(0, 1fr) 220px;
+    gap: 18px;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+
+    overflow: hidden;
 }
 
-.cell-el{
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
-    border-radius: 5px;
+.table-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+    gap: 12px;
 }
 
-.lock-cell{
+/* ========================================
+   ТАБЛИЦА
+======================================== */
+
+.table-box {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+
+    align-items: center;
+    justify-content: center;
+}
+
+#periodic-table-box {
+    display: grid;
+
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+
+    gap: clamp(3px, 0.35vw, 7px);
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* ========================================
+   ЯЧЕЙКИ
+======================================== */
+
+.cell-el {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding: clamp(2px, 0.3vw, 5px);
+
+    border-radius: 6px;
+    overflow: hidden;
+
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Атомный номер */
+
+.cell-el .atomic_number {
+    margin: 0;
+
+    font-size: clamp(9px, 0.8vw, 13px);
+    line-height: 1;
+}
+
+/* Символ элемента */
+
+.cell-el .symbol {
+    margin: 0;
+
+    font-size: clamp(15px, 1.5vw, 25px);
+    line-height: 1;
+
+    font-weight: 700;
+}
+
+/* Заблокированные элементы */
+
+.lock-cell {
     color: rgb(154, 154, 154);
-    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.5);
+
+    box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* ========================================
+   НИЖНИЙ БЛОК
+======================================== */
+
+.table-bottom {
+    flex: 0 0 90px;
+    min-height: 0;
+
+    border-radius: 10px;
+}
+
+/* ========================================
+   ПРАВАЯ ПАНЕЛЬ
+======================================== */
+
+.table-sidebar {
+    width: 220px;
+    min-width: 0;
+    min-height: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-info {
+    flex: 1;
+    min-height: 0;
+
+    padding: 14px;
+    border-radius: 10px;
+}
+
+/* ========================================
+   НЕБОЛЬШИЕ ЭКРАНЫ
+======================================== */
+
+@media (max-width: 1100px) {
+    .table-page {
+        grid-template-columns: minmax(0, 1fr) 190px;
+        gap: 12px;
+    }
+
+    .table-sidebar {
+        width: 190px;
+    }
+
+    .table-bottom {
+        flex-basis: 65px;
+    }
 }

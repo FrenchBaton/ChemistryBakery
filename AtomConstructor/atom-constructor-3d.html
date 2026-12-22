@@ -1,36 +1,204 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Конструктор атомов</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/css/common.css">
     <link rel="stylesheet" href="/AtomConstructor/atom-constructor-style-3d.css">
 </head>
 <body>
-    <div class="constructor">
+    <div class="app-shell">
+        <!-- Левая панель навигации -->
+        <nav class="side-nav" aria-label="Основная навигация">
+            <div class="brand-logo">◎ ChemistryBakery</div>
 
-    <aside class="particle-panel">
+            <ul class="nav-list">
+                <li>
+                    <a href="/home.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">⌂</span>
+                        <span>Дом</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/AtomConstructor/atom-constructor-3d.html" class="nav-link is-active" aria-current="page">
+                        <span class="nav-icon" aria-hidden="true">⚛</span>
+                        <span>Атомный конструктор</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/PeriodicTable/periodic-table.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Таблица</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/museum.html" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">❖</span>
+                        <span>Музей знаний</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
 
-        <h3>Частицы</h3>
+        <div class="app-layout">
+            <!-- Верхняя шапка -->
+            <header class="page-header">
+                <h1 class="page-title">Конструктор атомов</h1>
 
-        <div class="particle-item" draggable="true" data-particle="proton">
-            <div id="proton-preview" class="particle-preview"></div>
-            <span>Протон</span>
+                <!-- <div class="quick-elements" aria-label="Быстрый выбор элемента">
+                    <button type="button" class="el-chip" data-element="H">H</button>
+                    <button type="button" class="el-chip" data-element="He">He</button>
+                    <button type="button" class="el-chip is-active" data-element="C">C</button>
+                    <button type="button" class="el-chip" data-element="N">N</button>
+                    <button type="button" class="el-chip" data-element="O">O</button>
+                    <button type="button" class="el-chip" data-element="Ne">Ne</button>
+                    <button type="button" class="el-chip" data-element="Na">Na</button>
+                </div> -->
+            </header>
+
+            <!-- Основная рабочая область -->
+            <div class="constructor">
+                <!-- 3D-сцена -->
+                <main id="scene-container">
+                    <div class="scene-overlay-card">
+                        <div class="overlay-symbol" id="overlay-symbol">?</div>
+                        <div class="overlay-info">
+                            <div class="overlay-title-row">
+                                <span class="overlay-name" id="overlay-name"></span>
+                                <span class="status-badge is-dark" id="overlay-status">?</span>
+                            </div>
+                            <!-- <div class="overlay-meta" id="overlay-meta">Z=6 · A=12 · 2 / 4</div> -->
+                        </div>
+                    </div>
+
+                    <!-- Нижняя плашка этапов сборки поверх канваса -->
+                    <div class="scene-stepper-bar" role="region" aria-label="Этапы сборки атома">
+                        <div class="stepper-steps">
+                            <button type="button" class="step-pill is-active" data-step="1">
+                                <span class="step-num">1</span>
+                                <span class="step-label">Собрать ядро</span>
+                                <span class="step-chevron" aria-hidden="true">›</span>
+                            </button>
+
+                            <button type="button" class="step-pill" data-step="3">
+                                <span class="step-num">2</span>
+                                <span class="step-label">Проверить<br>стабильность</span>
+                                <span class="step-chevron" aria-hidden="true">›</span>
+                            </button>
+
+                            <button type="button" class="step-pill" data-step="2">
+                                <span class="step-num">3</span>
+                                <span class="step-label">Добавить<br>электроны</span>
+                                <span class="step-chevron" aria-hidden="true">›</span>
+                            </button>
+                        </div>
+
+                        <div class="stepper-feedback" id="stepper-feedback">
+                            <span class="stepper-feedback-text" id="stepper-feedback-text">Отлично! Атом нейтрален.</span>
+                            <span class="stepper-check-icon" id="stepper-check-icon" aria-hidden="true">✓</span>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Правая колонка с карточками -->
+                <div class="right-column">
+                    <!-- Карточка: Текущая сборка -->
+                    <aside class="panel">
+                        <div class="panel-header-row">
+                            <p class="card-label">Текущий этап</p>
+                            <span class="status-badge is-mint" id="assembly-status">Нейтрален</span>
+                        </div>
+
+                        <h2 id="element-title">Сбор ядра</h2>
+
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-label">Стабильность</span>
+                                <span class="stat-value" id="stat-stability">0</span>
+                            </div>
+                            <!-- <div class="stat-box">
+                                <span class="stat-label">Ней</span>
+                                <span class="stat-value" id="stat-charge">0</span>
+                            </div> -->
+                            <div class="stat-box">
+                                <span class="stat-label">Масса (A)</span>
+                                <span class="stat-value" id="stat-a">0</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-save" id="try-build-nucleus-btn">
+                            <!-- <span class="btn-icon">◆</span> -->
+                            Проверить стабильность ядра
+                        </button>
+                        <button type="button" class="btn-save" id="save-atom-btn">
+                            <span class="btn-icon">◆</span>
+                            Собрать атом
+                        </button>
+                        <!-- <p class="panel-hint">Соберите нейтральное ядро, дабы оно не расспалось.</p> -->
+                    </aside>
+
+                    <!-- Карточка: Частицы -->
+                    <aside class="particle-panel">
+                        <div class="panel-header-row">
+                            <h3>Частицы</h3>
+                            <button type="button" class="btn-clear" id="clear-all-btn">Очистить всё</button>
+                        </div>
+
+                        <div class="particle-item" draggable="true" data-particle="proton">
+                            <div id="proton-preview" class="particle-preview"></div>
+                            <div class="particle-info">
+                                <span class="particle-name">Протоны <small>p⁺</small></span>
+                                <span class="particle-desc">Задают элемент</span>
+                            </div>
+                            <div class="particle-controls">
+                                <!-- <button type="button" class="ctrl-btn" data-action="remove" data-target="proton">−</button> -->
+                                <span class="ctrl-count" id="proton-count">0</span>
+                                <!-- <button type="button" class="ctrl-btn" data-action="add" data-target="proton">+</button> -->
+                            </div>
+                        </div>
+
+                        <div class="particle-item" draggable="true" data-particle="neutron">
+                            <div id="neutron-preview" class="particle-preview"></div>
+                            <div class="particle-info">
+                                <span class="particle-name">Нейтроны <small>n⁰</small></span>
+                                <span class="particle-desc">Стабильность ядра</span>
+                            </div>
+                            <div class="particle-controls">
+                                <!-- <button type="button" class="ctrl-btn" data-action="remove" data-target="neutron">−</button> -->
+                                <span class="ctrl-count" id="neutron-count">0</span>
+                                <!-- <button type="button" class="ctrl-btn" data-action="add" data-target="neutron">+</button> -->
+                            </div>
+                        </div>
+
+                        <div class="particle-item" draggable="true" data-particle="electron">
+                            <div id="electron-preview" class="particle-preview"></div>
+                            <div class="particle-info">
+                                <span class="particle-name">Электроны <small>e⁻</small></span>
+                                <span class="particle-desc">Оболочки 2 · 8 · 8 · 2</span>
+                            </div>
+                            <div class="particle-controls">
+                                <!-- <button type="button" class="ctrl-btn" data-action="remove" data-target="electron">−</button> -->
+                                <span class="ctrl-count" id="electron-count">0</span>
+                                <!-- <button type="button" class="ctrl-btn" data-action="add" data-target="electron">+</button> -->
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
         </div>
+    </div>
 
-        <div class="particle-item" draggable="true" data-particle="neutron">
-            <div id="neutron-preview" class="particle-preview"></div>
-            <span>Нейтрон</span>
-        </div>
-
-    </aside>
-
-    <main id="scene-container"></main>
-
-</div>
-
-<script type="module" src="/js/3dGraphics/particlePreview.js"></script>
-<script type="module" src="/js/3dGraphics/graphicsBuilder3dv2.js"></script>
+    <script src="/js/dataManager.js"></script>
+    <script src="/js/progressManager.js"></script>
+    <script src="/js/pse/pseInfoService.js"></script>
+    <script src="/js/atomConstructorCalc.js"></script>
+    <script src="/js/atomConstructorCreator.js"></script>
+    <script src="/js/atomConstructorInterface.js"></script>
+    <script src="/js/atomConstructorGraphics.js"></script>
+    <script type="module" src="/js/atomConstructor.js"></script>
+    <script type="module" src="/js/3dGraphics/particlePreview.js"></script>
+    <script type="module" src="/js/3dGraphics/graphicsBuilder3dv2.js"></script>
 </body>
 </html>

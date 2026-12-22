@@ -14,7 +14,7 @@ class ProgressManager{
         let unlockInf = allInf.filter(inf => inf.status == true)
         return unlockInf
     }
-    get allUnlock(){
+    get allLock(){
         let allInf = this.#dm.getAtomInfoAll()
         let lockInf = allInf.filter(inf => inf.status == false)
         return lockInf

@@ -103,6 +103,20 @@ class AtomCreator{
         lvl.addElectron()
     }
 
+    getEnergyLevels() {
+        return this.#energyLevels.map((lvl, index) => ({
+            number: index + 1,
+            electrons: lvl.electrons
+        }));
+    }
+
+    getElectronCount() {
+        return this.#energyLevels.reduce(
+            (sum, lvl) => sum + lvl.electrons,
+            0
+        );
+    }
+
     endNucleus(){
         this.#nucleusLock = true
     }
@@ -111,10 +125,15 @@ class AtomCreator{
     }
 
     getAtomData(){
+        const aCalc = new AtomCalc
         let ad = new AtomData(aCalc.calc(this.#nucleus,this.#energyLevels))
         // let adChecker = new AtomDataChecker
         // adChecker.isValid(ad)
         return ad
+    }
+
+    getAtomVis(){
+        return dm.getVisual(this.#nucleus.rezalt.protons)
     }
     
     getInPNE(){
@@ -122,6 +141,7 @@ class AtomCreator{
     }
 
     async getResult(){
+        const aCalc = new AtomCalc
         let ad = this.getAtomData()
         let res = await aCalc.calcIsotope(ad)
         console.log(res)
@@ -134,5 +154,3 @@ class AtomCreator{
         console.log("AtomCreator: status: ",this.isNucleusReady())
     }
 }
-
-let ac = new AtomCreator()

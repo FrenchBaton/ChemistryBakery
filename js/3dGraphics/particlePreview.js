@@ -47,3 +47,4 @@ function createParticlePreview(elementId, color) {
 
 createParticlePreview('proton-preview', 0xff3333);
 createParticlePreview('neutron-preview', 0x3388ff);
+createParticlePreview('electron-preview', 0xffdf4d);
