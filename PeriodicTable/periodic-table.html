@@ -75,17 +75,271 @@
                         <div id="periodic-table-box"></div>
                     </div>
 
-                    <!-- Нижний блок для будущего содержимого -->
-                    <div class="table-bottom">
-                        <!-- Здесь позже будет дополнительная информация -->
-                    </div>
+                    <!-- Нижняя панель прогресса -->
+                    <section class="table-bottom" aria-label="Прогресс открытия элементов">
+                        <div class="unlock-heading">
+                            <div>
+                                <span class="section-eyebrow">ТВОЯ КОЛЛЕКЦИЯ</span>
+                                <h2>Путь по таблице</h2>
+                            </div>
+                            <div class="unlock-counter">
+                                <strong id="unlocked-elements-count">—</strong>
+                                <span>/ 118 элементов</span>
+                            </div>
+                        </div>
+
+                        <div class="unlock-progress-track" role="progressbar"
+                             aria-label="Прогресс открытия элементов"
+                             aria-valuemin="0" aria-valuemax="118" aria-valuenow="0">
+                            <div class="unlock-progress-fill" id="unlocked-elements-progress"></div>
+                        </div>
+
+                        <div class="unlock-footer">
+                            <span><span class="progress-dot"></span> Открытые элементы</span>
+                            <span id="next-unlock-label">Изучай основы строения атома, чтобы открывать новые элементы</span>
+                        </div>
+                    </section>
 
                 </section>
 
                 <!-- Правый сайдбар -->
                 <aside class="table-sidebar">
                     <div class="sidebar-info">
-                        <!-- Здесь будет общая информация об элементе -->
+                        <!-- Блок 1: сведения о выбранном элементе -->
+                        <section class="sidebar-card element-info-card" aria-labelledby="element-info-title">
+                            <div class="sidebar-card-heading">
+                                <span class="section-eyebrow">ЭЛЕМЕНТ ТАБЛИЦЫ</span>
+                                <span class="selection-indicator">ВЫБРАН</span>
+                            </div>
+
+                            <div class="element-main">
+                                <div class="element-symbol-tile" id="selected-element-tile">
+                                    <span class="element-number" id="selected-element-number">1</span>
+                                    <strong id="selected-element-symbol">H</strong>
+                                </div>
+                                <div class="element-name-wrap">
+                                    <h2 id="element-info-title">Водород</h2>
+                                    <span id="selected-element-name-en">Hydrogen</span>
+                                </div>
+                            </div>
+
+                            <p class="element-description" id="selected-element-description">
+                                Самый лёгкий химический элемент. Его атом содержит один протон и один электрон.
+                            </p>
+
+                            <div class="element-properties">
+                                <div class="property-row">
+                                    <span>Атомный номер</span>
+                                    <strong id="selected-atomic-number">1</strong>
+                                </div>
+                                <div class="property-row">
+                                    <span>Относительная масса</span>
+                                    <strong id="selected-atomic-mass">1.008</strong>
+                                </div>
+                                <div class="property-row">
+                                    <span>Группа</span>
+                                    <strong id="selected-element-group">1</strong>
+                                </div>
+                                <div class="property-row">
+                                    <span>Период</span>
+                                    <strong id="selected-element-period">1</strong>
+                                </div>
+                            </div>
+
+                            <div class="element-unlock-status" id="selected-element-status">
+                                <span class="status-mark"></span>
+                                <span>Элемент открыт</span>
+                            </div>
+                        </section>
+
+                        <!-- Блок 2: устройство периодической таблицы -->
+                        <section class="sidebar-card table-structure-card" aria-labelledby="structure-title">
+                            <div class="sidebar-card-heading">
+                                <span class="section-eyebrow">КАК УСТРОЕНА ТАБЛИЦА</span>
+                            </div>
+
+                            <h2 id="structure-title">Группы и периоды</h2>
+                            <p class="structure-intro">
+                                Положение элемента помогает понять строение его атома и свойства.
+                            </p>
+
+                            <div class="structure-item">
+                                <div class="structure-number" id="structure-group-number">1</div>
+                                <div>
+                                    <strong>Группа</strong>
+                                    <p id="structure-group-description">
+                                        Вертикальный столбец. Элементы одной группы имеют сходные химические свойства.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="structure-divider"></div>
+
+                            <div class="structure-item">
+                                <div class="structure-number period-number" id="structure-period-number">1</div>
+                                <div>
+                                    <strong>Период</strong>
+                                    <p id="structure-period-description">
+                                        Горизонтальная строка. Номер периода связан с числом занятых электронных слоёв атома.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="structure-note" id="structure-fill-info">
+                                <span class="note-icon">✦</span>
+                                <span>Выбери элемент в таблице, чтобы посмотреть его положение в группе и периоде.</span>
+                            </div>
+                        </section>
+
+                        <section class="sidebar-card group-progress-card" aria-labelledby="group-progress-title">
+                            <div class="sidebar-card-heading">
+                                <span class="section-eyebrow">МОЙ ПРОГРЕСС</span>
+                            </div>
+
+                            <h2 id="group-progress-title">Открытие элементов</h2>
+
+                            <p class="structure-intro">
+                                Исследуй группы периодической таблицы и открывай новые элементы.
+                            </p>
+
+                            <div class="group-progress-list" id="group-progress-list">
+
+                                <!-- Основные подгруппы -->
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>01</span>
+                                        <strong>Щелочные металлы</strong>
+                                    </div>
+
+                                    <!-- Группа 1 -->
+                                    <div class="group-progress-item" data-group="1">
+                                        <div class="group-progress-info">
+                                            <strong>Группа 1</strong>
+                                            <span class="group-progress-count">2 / 7</span>
+                                        </div>
+                                        <div class="group-progress-track">
+                                            <div class="group-progress-fill" style="width: 28.57%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>02</span>
+                                        <strong>Щелочноземельные металлы</strong>
+                                    </div>
+
+                                    <div class="group-progress-item" data-group="2">
+                                        <div class="group-progress-info">
+                                            <strong>Группа 2</strong>
+                                            <span class="group-progress-count">1 / 6</span>
+                                        </div>
+                                        <div class="group-progress-track">
+                                            <div class="group-progress-fill" style="width: 16.67%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>03</span>
+                                        <strong>Переходные металлы</strong>
+                                    </div>
+
+                                    <!-- Группы 3–12 -->
+                                    <div class="group-progress-item" data-group="3">
+                                        <!-- Прогресс группы -->
+                                    </div>
+
+                                    <!-- Аналогично группы 4–12 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>04</span>
+                                        <strong>Семейство бора</strong>
+                                    </div>
+
+                                    <!-- Группа 13 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>05</span>
+                                        <strong>Семейство углерода</strong>
+                                    </div>
+
+                                    <!-- Группа 14 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>06</span>
+                                        <strong>Семейство азота</strong>
+                                    </div>
+
+                                    <!-- Группа 15 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>07</span>
+                                        <strong>Халькогены</strong>
+                                    </div>
+
+                                    <!-- Группа 16 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>08</span>
+                                        <strong>Галогены</strong>
+                                    </div>
+
+                                    <!-- Группа 17 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>09</span>
+                                        <strong>Благородные газы</strong>
+                                    </div>
+
+                                    <!-- Группа 18 -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>10</span>
+                                        <strong>Лантаноиды</strong>
+                                    </div>
+
+                                    <!-- Отдельный прогресс -->
+                                </div>
+
+                                <div class="progress-subclass">
+                                    <div class="progress-subclass-heading">
+                                        <span>11</span>
+                                        <strong>Актиноиды</strong>
+                                    </div>
+
+                                    <!-- Отдельный прогресс -->
+                                </div>
+
+                            </div>
+
+                            <div class="group-progress-total">
+                                <div class="group-progress-total-info">
+                                    <strong>Общий прогресс</strong>
+                                    <span id="unlocked-total">3 / 118</span>
+                                </div>
+
+                                <div class="group-progress-track total-track">
+                                    <div class="group-progress-fill" id="unlocked-total-fill"
+                                        style="width: 2.54%"></div>
+                                </div>
+                            </div>
+                        </section>
                     </div>
                 </aside>
 
