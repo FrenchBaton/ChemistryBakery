@@ -1,3 +1,16 @@
+const CATEGORY_LABELS = {
+    alkali_metal: 'Щелочные',
+    alkaline_earth_metal: 'Щёлочноземельные',
+    transition_metal: 'Переходные',
+    post_transition_metal: 'Постпереходные',
+    lanthanide: 'Лантаноиды',
+    actinide: 'Актиноиды',
+    metalloid: 'Полуметаллы',
+    nonmetal: 'Неметаллы',
+    halogen: 'Галогены',
+    noble_gas: 'Благородные газы'
+};
+
 class AtomCellPosition{
     #x;
     #y;
@@ -82,7 +95,7 @@ class TableManager{
 
         document.querySelector('#selected-atomic-number').textContent = atomic_number
         document.querySelector('#selected-atomic-mass').textContent = data.atomic_mass
-        document.querySelector('#selected-element-group').textContent = data.category
+        document.querySelector('#selected-element-group').textContent = CATEGORY_LABELS[(data.category)]
         document.querySelector('#selected-element-period').textContent = data.period
 
         if(status){

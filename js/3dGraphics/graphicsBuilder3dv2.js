@@ -1,8 +1,7 @@
 
 import * as THREE from '../three/three.module.js';
 import { OrbitControls } from '../three/OrbitControls.js';
-import { stabilizeNucleus, aci } from '../atomConstructor.js';
-
+import { atomReact, aci } from '../atomConstructor.js';
 // ==========================================
 // 1. ATOM CREATOR
 // ==========================================
@@ -339,7 +338,7 @@ function updateNucleusPositions() {
     if (nucleusVibration > 0) {
         const elapsed = time - nucleusVibrationTime;
 
-        if (stabilizeNucleus === 1) {
+        if (atomReact.stabilizeNucleus === 1) {
             nucleusVibration = Math.max(
                 0,
                 1 - elapsed / 0.35
@@ -880,3 +879,185 @@ function animate() {
 }
 
 animate();
+
+// ==========================================
+// 27. КНОПКИ «+», «−», «ОЧИСТИТЬ ВСЁ» И СЧЁТЧИКИ
+// ==========================================
+
+const particleSymbolMap = {
+    proton: 'p',
+    neutron: 'n',
+    electron: 'e'
+};
+
+// Обновление чисел в панели частиц
+function updateParticleCountsUI() {
+    const counts = { proton: 0, neutron: 0, electron: 0 };
+
+    nucleus.children.forEach(particle => {
+        if (particle.userData.type === 'proton') counts.proton++;
+        if (particle.userData.type === 'neutron') counts.neutron++;
+    });
+
+    orbitLevels.forEach(orbitData => {
+        counts.electron += orbitData.electrons.length;
+    });
+
+    const pEl = document.getElementById('proton-count');
+    const nEl = document.getElementById('neutron-count');
+    const eEl = document.getElementById('electron-count');
+
+    if (pEl) pEl.textContent = counts.proton;
+    if (nEl) nEl.textContent = counts.neutron;
+    if (eEl) eEl.textContent = counts.electron;
+}
+
+// Удаление протона или нейтрона со сцены и из aci
+function removeNucleusParticle(type) {
+    const index = [...nucleus.children]
+        .reverse()
+        .findIndex(p => p.userData.type === type);
+
+    if (index === -1) return;
+
+    const realIndex = nucleus.children.length - 1 - index;
+    const particle = nucleus.children[realIndex];
+
+    nucleus.remove(particle);
+    particle.geometry?.dispose();
+    particle.material?.dispose();
+
+    if (typeof aci.removeElement === 'function') {
+        aci.removeElement(particleSymbolMap[type]);
+    }
+
+    arrangeNucleus();
+    triggerNucleusVibration();
+}
+
+// Удаление электрона со сцены и из aci
+function removeElectron() {
+    if (typeof aci.removeElement === 'function') {
+        aci.removeElement('e');
+    }
+
+    const levels = aci.getEnergyLevels();
+    const levelMap = new Map(levels.map(l => [l.number, l.electrons]));
+
+    // Удаляем лишние электроны с орбит (начиная с внешних)
+    const sortedLevelNumbers = [...orbitLevels.keys()].sort((a, b) => b - a);
+
+    for (const levelNumber of sortedLevelNumbers) {
+        const orbitData = orbitLevels.get(levelNumber);
+        const requiredCount = levelMap.get(levelNumber) ?? 0;
+
+        while (orbitData.electrons.length > requiredCount) {
+            const electron = orbitData.electrons.pop();
+            electronAnimations.delete(electron);
+            orbitData.group.remove(electron);
+        }
+
+        // Если орбита опустела — убираем её
+        if (orbitData.electrons.length === 0) {
+            orbitsGroup.remove(orbitData.group);
+            orbitLevels.delete(levelNumber);
+        }
+    }
+
+    // Если removeElement в aci нет — просто удаляем последний электрон вручную
+    if (typeof aci.removeElement !== 'function') {
+        for (const levelNumber of sortedLevelNumbers) {
+            const orbitData = orbitLevels.get(levelNumber);
+            if (orbitData.electrons.length > 0) {
+                const electron = orbitData.electrons.pop();
+                electronAnimations.delete(electron);
+                orbitData.group.remove(electron);
+                if (orbitData.electrons.length === 0) {
+                    orbitsGroup.remove(orbitData.group);
+                    orbitLevels.delete(levelNumber);
+                }
+                break;
+            }
+        }
+    }
+
+    // Перераспределяем оставшиеся электроны по орбитам
+    orbitLevels.forEach(orbitData => {
+        const count = orbitData.electrons.length;
+        orbitData.electrons.forEach((electron, idx) => {
+            const angle = (idx / count) * Math.PI * 2;
+            const target = new THREE.Vector3(
+                Math.cos(angle) * orbitData.radius,
+                Math.sin(angle) * orbitData.radius,
+                0
+            );
+            animateElectronTo(electron, target, 500);
+        });
+    });
+}
+
+// Обработка кликов по кнопкам "+" и "−"
+document.querySelectorAll('.ctrl-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const action = btn.dataset.action; // 'add' | 'remove'
+        const target = btn.dataset.target; // 'proton' | 'neutron' | 'electron'
+
+        if (!particleColors[target]) return;
+
+        if (action === 'add') {
+            aci.addElement(particleSymbolMap[target]);
+
+            if (target === 'electron') {
+                updateElectronOrbits(new THREE.Vector3(0, 0, 0));
+            } else {
+                // Случайная точка рядом с центром для плавного влёта в ядро
+                const startPos = new THREE.Vector3(
+                    (Math.random() - 0.5) * 3,
+                    (Math.random() - 0.5) * 3,
+                    (Math.random() - 0.5) * 3
+                );
+                addParticle(target, startPos);
+            }
+        } else if (action === 'remove') {
+            if (target === 'electron') {
+                removeElectron();
+            } else {
+                removeNucleusParticle(target);
+            }
+        }
+
+        updateParticleCountsUI();
+    });
+});
+
+// Обновляем счётчики также после перетаскивания (drop)
+container.addEventListener('drop', () => {
+    requestAnimationFrame(updateParticleCountsUI);
+});
+
+// Кнопка «Очистить всё»
+const clearAllBtn = document.getElementById('clear-all-btn');
+if (clearAllBtn) {
+    clearAllBtn.addEventListener('click', () => {
+        while (nucleus.children.length > 0) {
+            const p = nucleus.children[0];
+            nucleus.remove(p);
+            p.geometry?.dispose();
+            p.material?.dispose();
+        }
+
+        orbitLevels.forEach(orbitData => {
+            orbitsGroup.remove(orbitData.group);
+        });
+        orbitLevels.clear();
+        electronAnimations.clear();
+
+        if (typeof aci.clear === 'function') {
+            aci.clear();
+        } else if (typeof aci.reset === 'function') {
+            aci.reset();
+        }
+
+        updateParticleCountsUI();
+    });
+}

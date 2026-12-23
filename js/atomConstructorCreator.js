@@ -29,6 +29,18 @@ class EnergyLevel{
         console.log(`EnergyLevel: new lvl(${num}), max electrons: ${this.#max}`)
     }
 
+    removeElectron() {
+        if (this.#electrons > 0) {
+            this.#electrons--;
+            return true;
+        }
+        return false;
+    }
+
+    get isEmpty() {
+        return this.#electrons === 0;
+    }
+
     #calcEnergyLevelMax(num) {
         return (Math.pow(num,2) * 2)
     }
@@ -71,15 +83,23 @@ class AtomData{
     }
 }
 
+class AtomReact {
+    stabilizeNucleus = 0;
+}
+
 class AtomCreator{
     #nucleus
-    #nucleusLock
+    nucleusLock
+    atomReact
     #energyLevels
 
-    constructor(){
+    constructor(stabilizeNucleus){
         this.#energyLevels = []
-        this.#nucleusLock = false
+        this.nucleusLock = false
         this.#nucleus = new Nucleus
+        if(stabilizeNucleus){
+            this.atomReact = stabilizeNucleus
+        }
     }
 
     #addEnergyLevel(){
@@ -103,6 +123,24 @@ class AtomCreator{
         lvl.addElectron()
     }
 
+    removeElectron() {
+        const lvl = this.#energyLevels.at(-1);
+        if (!lvl) return false;
+
+        const removed = lvl.removeElectron();
+
+        // Если уровень опустел — удаляем его из массива
+        if (lvl.isEmpty) {
+            this.#energyLevels.pop();
+        }
+
+        return removed;
+    }
+
+    getElement(){
+        return dm.getAtomData(this.#nucleus.rezalt.protons)
+    }
+
     getEnergyLevels() {
         return this.#energyLevels.map((lvl, index) => ({
             number: index + 1,
@@ -118,10 +156,11 @@ class AtomCreator{
     }
 
     endNucleus(){
-        this.#nucleusLock = true
+        this.nucleusLock = true
+        this.atomReact.stabilizeNucleus = 1
     }
     isNucleusReady(){
-        return this.#nucleusLock
+        return this.nucleusLock
     }
 
     getAtomData(){

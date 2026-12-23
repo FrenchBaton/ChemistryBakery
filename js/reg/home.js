@@ -158,3 +158,4 @@ if (logoutButton) {
         window.location.replace("/auth.html");
     });
 }
+

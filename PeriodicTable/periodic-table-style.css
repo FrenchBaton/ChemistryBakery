@@ -587,7 +587,7 @@ body {
 .group-progress-fill {
     height: 100%;
     border-radius: inherit;
-    background: var(--accent-color);
+    background: var(--accent-color, #c58a55);
     transition: width 0.4s ease;
 }
 
@@ -704,4 +704,111 @@ body {
         margin-top: 8px;
         padding: 7px;
     }
+}
+
+
+/* ========================================
+   КЛАССЫ С РАСКРЫТИЕМ ПОДГРУПП ПРИ НАВЕДЕНИИ
+======================================== */
+
+.progress-class {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 10px;
+    border-bottom: 1px solid var(--border-color, rgba(40, 50, 60, 0.1));
+}
+
+.progress-class:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+}
+
+.progress-class-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.progress-subclass-heading {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.progress-subclass-heading > strong {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.class-track {
+    height: 6px;
+}
+
+/* Плавное выдвижение подгрупп */
+.progress-subgroups {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    transition:
+        grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        margin-top 0.3s ease;
+}
+
+.progress-subgroups-inner {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 10px;
+    border-left: 2px solid var(--soft-bg, rgba(120, 120, 120, 0.2));
+}
+
+.progress-class:hover .progress-subgroups {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 10px;
+}
+
+.progress-class:hover .progress-subgroups-inner {
+    border-left-color: var(--accent-color, #c58a55);
+}
+
+/* Делаем подгруппы чуть компактнее главной шкалы */
+.progress-subgroups .group-progress-info strong {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--muted-text, #6d757e);
+}
+
+.progress-subgroups .group-progress-count {
+    font-size: 10px;
+}
+
+.progress-subgroups .group-progress-track {
+    height: 4px;
+}
+
+/* ========================================
+   ПЕРЕТАСКИВАНИЕ КАРТОЧЕК В САЙДБАРЕ
+======================================== */
+
+.sidebar-card[draggable="true"] {
+    cursor: grab;
+    transition: opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sidebar-card[draggable="true"]:active {
+    cursor: grabbing;
+}
+
+.sidebar-card.is-dragging {
+    opacity: 0.45;
+    transform: scale(0.98);
+    border-style: dashed;
+    border-color: var(--accent-color, #c58a55);
 }

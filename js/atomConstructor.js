@@ -3,11 +3,11 @@ let aCalc = new AtomCalc
 let adChecker = new AtomDataChecker
 let nsChecker = new NucleusStatusChecker
 
-export let stabilizeNucleus = 1;
+export let atomReact = new AtomReact;
 // window.stabilizeNucleus = stabilizeNucleus;
 
 let acg = new AtomConstructorGraphics
-let ac = new AtomCreator()
+let ac = new AtomCreator(atomReact)
 // window.ac = ac;
 
 

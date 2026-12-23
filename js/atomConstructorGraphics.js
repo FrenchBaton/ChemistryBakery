@@ -6,7 +6,7 @@ class AtomConstructorGraphics{
     #nucleusBox
     #electronsBox
     #infoBox
-    #nucleusStatus
+    // #nucleusStatus
 
     #infoBoxResult
 
@@ -20,7 +20,7 @@ class AtomConstructorGraphics{
         // this.#electronsBox = document.getElementById('electrons-box')
 
         this.#infoBox = document.querySelector('.particle-panel')
-        this.#nucleusStatus = document.getElementById('stat-stability')
+        // this.#nucleusStatus = document.getElementById('stat-stability')
         
         // this.#infoBoxResult = document.getElementById('info-box-result')
     }
@@ -58,8 +58,8 @@ class AtomConstructorGraphics{
 
     showNucleus(symb, stabl,name){
         document.querySelector('#overlay-symbol').textContent = symb
-        document.querySelector('#overlay-name').textContent = name
-        document.querySelector('#overlay-status').textContent = stabl
+        // document.querySelector('#overlay-name').textContent = name
+        // document.querySelector('#overlay-status').textContent = stabl
     }
 
     showResult(isotope){
@@ -85,7 +85,8 @@ class AtomConstructorGraphics{
     }
 
     setNucleusStatus(status){
-        this.#nucleusStatus.textContent = (status)?("TRUE"):("FALSE")
+        document.getElementById('stat-stability').textContent = (status)?("TRUE"):("FALSE")
+        // this.#nucleusStatus.textContent = (status)?("TRUE"):("FALSE")
     }
 
     // addElectron(){
