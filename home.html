@@ -7,6 +7,7 @@
     <title>ChemistryBakery — Профиль</title>
 
     <link rel="stylesheet" href="/css/home-style.css">
+    <link rel="stylesheet" href="/css/pip-style.css">
     <link rel="stylesheet" href="/css/common.css">
 </head>
 <body>
@@ -56,35 +57,54 @@
             </div>
 
             <div class="header-user">
-                <div class="header-avatar">U</div>
-                <span class="header-user-name">Мой аккаунт</span>
+                <div class="header-avatar-group">
+                    <div class="header-avatar">U</div>
+                    <div class="header-pip" title="Pip рядом" id="pip-helper">
+                        <img src="/Pip/chemistrybakery_sprites/birds/10_pip_sleeping.png" alt="Маленький Пип">
+                    </div>
+                </div>
+                <div class="pip-help-text">
+                    <span class="pip-help-title">Pip</span>
+                    <span class="pip-help-subtitle">Есть вопрос? Разбуди!</span>
+                </div>
             </div>
         </header>
 
         <!-- Приветствие -->
         <section class="welcome-section">
+            <div class="welcome-left">
+                <div class="welcome-content">
+                    <span class="welcome-label">ТВОЁ ПРОСТРАНСТВО ДЛЯ ЗНАНИЙ</span>
+                    <h2>Привет, <span>исследователь!</span> 👋</h2>
+                    <p>
+                        Рады видеть тебя снова!
+                        Продолжай открывать удивительный мир химии
+                        и пополнять свою коллекцию знаний.
+                    </p>
+                </div>
 
-            <div class="welcome-content">
-                <span class="welcome-label">ТВОЁ ПРОСТРАНСТВО ДЛЯ ЗНАНИЙ</span>
-
-                <h2>Привет, <span>исследователь!</span> 👋</h2>
-
-                <p>
-                    Рады видеть тебя снова!
-                    Продолжай открывать удивительный мир химии
-                    и пополнять свою коллекцию знаний.
-                </p>
+                <div class="welcome-decoration">
+                    <div class="decoration-circle circle-one"></div>
+                    <div class="decoration-circle circle-two"></div>
+                    <span class="decoration-atom">⚛</span>
+                    <span class="decoration-star star-one">✦</span>
+                    <span class="decoration-star star-two">✧</span>
+                </div>
             </div>
 
-            <div class="welcome-decoration">
-                <div class="decoration-circle circle-one"></div>
-                <div class="decoration-circle circle-two"></div>
-                <span class="decoration-atom">⚛</span>
-                <span class="decoration-star star-one">✦</span>
-                <span class="decoration-star star-two">✧</span>
+            <div class="pip-section" id="pip-tutor">
+                <div class="pip-content">
+                    <span class="pip-label">ЕСТЬ ВОПРОСЫ?</span>
+                    <h2>Разбуди Pip и начни обучение</h2>
+                    <!-- <p>Он проведет тебя по всем аспектам программы!</p> -->
+                    <div class="pip-sleep">
+                        <img src="Pip/chemistrybakery_sprites/birds/10_pip_sleeping.png" alt="Спящий Пип">
+                    </div>
+                </div>
             </div>
-
         </section>
+
+        
 
         <!-- Основной блок профиля -->
         <section class="profile-grid">
@@ -530,7 +550,27 @@
 
     </main>
 
+
+    <div class="helper-box">
+            <div class="helper-box-content">
+                <div class="pip-box">
+                    <img src="/Pip/chemistrybakery_sprites/birds/06_pip_wings_up.png" alt="">
+                </div>
+                <div class="message-box">
+                    <h2 class="name">Pip</h2>
+                    <p>Lorem ipsum dolor sit amet, consectetur ra nisl. Duis est nisi, luctus vel ipsum vitae, facilisis convallis diam. Praesent scelerisque eros sit amet velit malesuada vulputate. Morbi sed consectetur eros. Aliquam cursus ante eget nisi semper, eget molestie purus semper.</p>
+                    <p class="dop-info">нажми Enter, чтобы продолжить</p>
+                    <div class="massage-icon"><img src="/Pip/chemistrybakery_sprites/icons/22_molecule.png" alt=""></div>
+                </div>
+
+            </div>
+        </div>
+
 </div>
+
+<script src="/js/reg/bd.js"></script>
+<script src="/js/reg/home.js"></script>
+<script src="/js/helper.js"></script>
 
 </body>
 </html>

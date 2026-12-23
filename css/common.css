@@ -128,9 +128,19 @@ body {
     display: flex;
     align-items: center;
     gap: 11px;
+    padding: 5px 12px 5px 6px;
+    background: #FAF8FE;
+    border: 1px solid #EFEAF8;
+    border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
     color: #5E6072;
+}
+
+.header-avatar-group {
+    position: relative;
+    display: flex;
+    align-items: center;
 }
 
 .header-avatar {
@@ -143,6 +153,96 @@ body {
     color: var(--purple, #8961DC);
     border-radius: 50%;
     font-weight: 750;
+    position: relative;
+    z-index: 1;
+}
+
+.header-pip {
+    width: 80px;
+    height: 80px;
+    margin-left: -6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: absolute;
+    z-index: 2;
+    transform: translateY(7px);
+    transition: transform 0.2s ease;
+}
+
+.header-user:hover .header-pip {
+    transform: translateY(4px) rotate(4deg);
+}
+
+.header-pip img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+}
+
+.pip-help-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 16px 4px 10px;
+
+    background: #FAF8FE;
+    border: 1px solid #EAE2F8;
+    border-radius: 999px;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.pip-help-badge:hover {
+    background: #F4EEFF;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(137, 97, 220, 0.14);
+}
+
+/* .header-pip {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    transform: translateY(5px);
+    transition: transform 0.2s ease;
+}
+
+.pip-help-badge:hover .header-pip {
+    transform: translateY(2px) rotate(4deg);
+}
+
+.header-pip img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom;
+} */
+
+.pip-help-text {
+    margin-left: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.pip-help-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2D2A42;
+    line-height: 1.2;
+}
+
+.pip-help-subtitle {
+    font-size: 10px;
+    font-weight: 500;
+    color: #8E84A3;
+    line-height: 1.2;
 }
 
 /* Адаптация общей оболочки */

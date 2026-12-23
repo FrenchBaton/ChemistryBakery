@@ -273,41 +273,46 @@ input {
 
 .welcome-section {
     min-height: 178px;
-
     position: relative;
     overflow: hidden;
 
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 24px;
 
     padding: 29px 37px;
-
     background: linear-gradient(
         110deg,
         #F2ECFF 0%,
         #F9F3FB 55%,
         #FFF0F3 100%
     );
-
     border: 1px solid #F0EAF6;
     border-radius: var(--radius);
 }
 
+/* Левая часть с текстом и декором */
+.welcome-left {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
 .welcome-content {
-    max-width: 560px;
+    max-width: 520px;
     position: relative;
     z-index: 2;
 }
 
-.welcome-label {
+.welcome-label,
+.pip-label {
+    z-index: 1;
     display: inline-block;
-
-    margin-bottom: 12px;
-
+    margin-bottom: 10px;
     font-size: 9px;
     font-weight: 750;
     letter-spacing: 1.5px;
-
     color: #9978D1;
 }
 
@@ -323,22 +328,22 @@ input {
 
 .welcome-content p {
     max-width: 470px;
-
     font-size: 12px;
     line-height: 1.8;
-
     color: #77768B;
 }
 
+/* Декор на фоне левой части */
 .welcome-decoration {
     position: absolute;
-    right: 8%;
+    right: -20px;
     top: 50%;
-
     width: 180px;
     height: 180px;
-
     transform: translateY(-50%);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.7;
 }
 
 .decoration-circle {
@@ -349,10 +354,8 @@ input {
 .circle-one {
     width: 125px;
     height: 125px;
-
     background: #DCCCFB;
     opacity: 0.6;
-
     right: 20px;
     top: 25px;
 }
@@ -360,10 +363,8 @@ input {
 .circle-two {
     width: 80px;
     height: 80px;
-
     background: #F8D8E5;
     opacity: 0.8;
-
     right: 0;
     top: 0;
 }
@@ -372,7 +373,6 @@ input {
     position: absolute;
     top: 32px;
     left: 20px;
-
     font-size: 100px;
     color: #9974D8;
     opacity: 0.8;
@@ -393,6 +393,83 @@ input {
     bottom: 8px;
     right: 2px;
     font-size: 31px;
+}
+
+/* Правая часть — карточка с Пипом */
+.pip-section {
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+
+    padding: 16px 22px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #EDE5F8;
+    border-radius: 16px;
+    backdrop-filter: blur(6px);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pip-section:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(153, 120, 209, 0.14);
+}
+
+.pip-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow:inherit;
+}
+
+.pip-content h2 {
+    z-index: 1;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2D2A42;
+    margin: 0 0 8px;
+    padding-bottom: 40px;
+}
+
+.pip-sleep {
+    opacity: 0.3;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position:absolute;
+    top:-50px;
+    left: -30px;
+}
+
+.pip-sleep img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* если спрайт пиксельный, раскомментируй строку ниже */
+    /* image-rendering: pixelated; */
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 768px) {
+    .welcome-section {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+    }
+
+    .welcome-decoration {
+        right: -40px;
+        opacity: 0.45;
+        transform: translateY(-50%) scale(0.8);
+    }
+
+    .pip-section {
+        width: 100%;
+    }
 }
 
 /* ==========================================
@@ -1276,6 +1353,15 @@ input {
         right: -40px;
         opacity: 0.5;
         transform: translateY(-50%) scale(0.8);
+    }
+
+    .pip-sleep{
+        width: 10px;
+        height: 50px;
+    }
+    .pip-sleep img{
+        width: 100%;
+        height: 100%;
     }
 
     .profile-grid {

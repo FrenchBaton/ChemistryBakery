@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F7F8FC">
+    <title>Вход и регистрация — ChemistryBakery</title>
+    <link rel="stylesheet" href="/css/auth-style.css">
+</head>
+<body>
+<main class="auth-page">
+    <section class="auth-shell" aria-label="Авторизация ChemistryBakery">
+
+        <!-- CSS-переключатель между регистрацией и входом -->
+        <input class="view-toggle" type="radio" name="auth-view" id="show-register" checked>
+        <input class="view-toggle" type="radio" name="auth-view" id="show-login">
+
+        <aside class="welcome-panel">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">⚗</span>
+                ChemistryBakery
+            </a>
+
+            <div class="welcome-copy">
+                <span class="eyebrow">ТВОЯ МАЛЕНЬКАЯ ХИМИЧЕСКАЯ ВСЕЛЕННАЯ</span>
+                <h1>Открой мир <span>химии</span> вместе с нами.</h1>
+                <p>
+                    Собирай атомы, изучай элементы и пополняй свою
+                    коллекцию знаний. Здесь даже сложная химия становится
+                    чуточку слаще.
+                </p>
+
+                <div class="welcome-points">
+                    <span><i>✦</i> Интерактивное изучение химии</span>
+                    <span><i>✦</i> Твой личный прогресс и достижения</span>
+                    <span><i>✦</i> Маленький помощник Пип всегда рядом</span>
+                </div>
+            </div>
+
+            <div class="atom-decoration" aria-hidden="true">
+                <span class="orbit orbit-a"></span>
+                <span class="orbit orbit-b"></span>
+                <span class="orbit orbit-c"></span>
+                <span class="atom-core">✦</span>
+                <span class="spark spark-a">✧</span>
+                <span class="spark spark-b">✦</span>
+            </div>
+
+            <div class="pip-note">
+                <div class="pip-note-text">
+                    <strong>Пип уже приготовил для тебя место!</strong>
+                    <small>Осталось только познакомиться и начать исследование.</small>
+                </div>
+                <!-- Положи изображение помощника по пути images/pip.png -->
+                <img src="images/pip.png" alt="Пип — помощник ChemistryBakery"
+                     onerror="this.hidden = true">
+            </div>
+
+            <div class="panel-footer">
+                <span>CHEMISTRYBAKERY</span>
+                <span>Учись · Исследуй · Открывай</span>
+            </div>
+        </aside>
+
+        <section class="form-panel">
+            <div class="form-topline">
+                <a class="mobile-brand" href="index.html">
+                    <span class="brand-mark">⚗</span>
+                    ChemistryBakery
+                </a>
+                <span class="step-label"><i class="step-dot"></i> ТВОЁ ПРОСТРАНСТВО ДЛЯ ЗНАНИЙ</span>
+            </div>
+
+            <div class="form-views">
+
+                <!-- РЕГИСТРАЦИЯ -->
+                <form class="auth-form register-form" id="register-form" novalidate>
+                    <div class="form-heading">
+                        <span class="form-kicker">СОЗДАНИЕ АККАУНТА</span>
+                        <h2>Давай знакомиться! <span class="heading-spark">✦</span></h2>
+                        <p>Создай аккаунт, чтобы сохранять свои открытия и достижения.</p>
+                    </div>
+
+                    <div class="field">
+                        <label for="register-name">Имя пользователя</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">♙</span>
+                            <input id="register-name" name="displayName" type="text"
+                                   placeholder="Как к тебе обращаться?"
+                                   minlength="2" maxlength="30"
+                                   autocomplete="nickname" required>
+                        </div>
+                        <small class="field-hint">От 2 до 30 символов.</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="register-email">Электронная почта</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">✉</span>
+                            <input id="register-email" name="email" type="email"
+                                   placeholder="name@example.com"
+                                   autocomplete="email" maxlength="254" required>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="register-password">Пароль</label>
+                            <div class="input-wrap">
+                                <span class="input-icon">⌑</span>
+                                <input id="register-password" name="password" type="password"
+                                       placeholder="Не менее 8 символов"
+                                       minlength="8" maxlength="72"
+                                       autocomplete="new-password" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="register-repeat">Повтори пароль</label>
+                            <div class="input-wrap">
+                                <span class="input-icon">⌑</span>
+                                <input id="register-repeat" name="repeat" type="password"
+                                       placeholder="Ещё раз"
+                                       minlength="8" maxlength="72"
+                                       autocomplete="new-password" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <label class="check-row">
+                        <input type="checkbox" name="agreement" required>
+                        <span class="custom-check"></span>
+                        <span>
+                            Я ознакомился(ась) с
+                            <a href="legal.html#terms" target="_blank" rel="noopener">условиями использования</a>
+                            и
+                            <a href="legal.html#privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.
+                        </span>
+                    </label>
+
+                    <p class="form-message" id="register-message" role="status" aria-live="polite"></p>
+
+                    <button class="submit-button" type="submit">
+                        Создать аккаунт <span>↗</span>
+                    </button>
+
+                    <p class="switch-prompt">
+                        Уже есть аккаунт?
+                        <label class="switch-link" for="show-login" tabindex="0">Войти</label>
+                    </p>
+                </form>
+
+                <!-- ВХОД -->
+                <form class="auth-form login-form" id="login-form" novalidate>
+                    <div class="form-heading">
+                        <span class="form-kicker">СНОВА РАДЫ ТЕБЯ ВИДЕТЬ</span>
+                        <h2>С возвращением! <span class="heading-spark">✦</span></h2>
+                        <p>Войди в аккаунт и продолжай своё путешествие по миру химии.</p>
+                    </div>
+
+                    <div class="login-pip">
+                        <span class="pip-mini">🐦</span>
+                        <span>Пип сохранил для тебя место. Продолжим?</span>
+                    </div>
+
+                    <div class="field">
+                        <label for="login-email">Электронная почта</label>
+                        <div class="input-wrap">
+                            <span class="input-icon">✉</span>
+                            <input id="login-email" name="email" type="email"
+                                   placeholder="name@example.com"
+                                   autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <div class="label-line">
+                            <label for="login-password">Пароль</label>
+                        </div>
+                        <div class="input-wrap">
+                            <span class="input-icon">⌑</span>
+                            <input id="login-password" name="password" type="password"
+                                   placeholder="Введи свой пароль"
+                                   autocomplete="current-password" required>
+                        </div>
+                    </div>
+
+                    <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+
+                    <button class="submit-button" type="submit">
+                        Войти в аккаунт <span>↗</span>
+                    </button>
+
+                    <p class="switch-prompt">
+                        Ещё нет аккаунта?
+                        <label class="switch-link" for="show-register" tabindex="0">Зарегистрироваться</label>
+                    </p>
+                </form>
+
+            </div>
+
+            <div class="form-bottom">
+                <span>✦</span>
+                Маленькие открытия приводят к большим знаниям.
+            </div>
+        </section>
+    </section>
+</main>
+
+<script src="bd.js"></script>
+<script src="auth.js"></script>
+</body>
+</html>

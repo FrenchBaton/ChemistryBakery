@@ -1,4 +1,6 @@
 const box = document.querySelector('.helper-box');
+const pipFullTutor = document.querySelector('#pip-tutor');
+const piphelper = document.querySelector('#pip-helper');
 
 if (box) {
   // Временно отключаем transition, чтобы сразу стать невидимым без анимации
@@ -17,6 +19,12 @@ function showHelper() {
 function hideHelper() {
   box?.classList.add('is-hidden');
 }
+
+// if(pipFullTutor){
+
+// }
+
+// piphelper.addEventListener('click')
 
 document.addEventListener('keydown', (event) => {
   // Игнорируем нажатия, если пользователь печатает в поле ввода или текстовом блоке
