@@ -136,3 +136,25 @@ if (!currentUser) {
         });
     }
 }
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+const logoutButton = document.getElementById("logout-button");
+
+if (logoutButton) {
+    logoutButton.addEventListener("click", () => {
+        const confirmLogout = confirm("Ты действительно хочешь выйти из аккаунта?");
+
+        if (!confirmLogout) return;
+
+        dataService.logout();
+
+        // Удаляем флаг нового входа, если он остался
+        sessionStorage.removeItem("chemistryBakery.justLoggedIn");
+
+        window.location.replace("/auth.html");
+    });
+}

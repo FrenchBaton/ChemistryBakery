@@ -71,7 +71,7 @@ class TableManager{
         //this.#lockColor = rgba(0, 0, 0, 0.23);
     }
 
-    #showInfoEl(info, data){
+    #showInfoEl(info, data, status){
         let atomic_number = info.atomic_number
         let [color, symbol] = info.visual
         document.querySelector('#selected-element-number').textContent = atomic_number
@@ -85,6 +85,18 @@ class TableManager{
         document.querySelector('#selected-element-group').textContent = data.category
         document.querySelector('#selected-element-period').textContent = data.period
 
+        if(status){
+            document.querySelector('#selected-element-status').textContent = "Элемент открыт"
+            document.querySelector('#selected-element-status').classList.remove('element-lock-status')
+            document.querySelector('#selected-element-status').classList.add('element-unlock-status')
+        }
+        else{
+            document.querySelector('#selected-element-status').textContent = "Элемент ненайден"
+            document.querySelector('#selected-element-status').classList.remove('element-unlock-status')
+            document.querySelector('#selected-element-status').classList.add('element-lock-status')
+
+        }
+        
     }
 
     #visualizeCell(cell,status){
@@ -109,7 +121,7 @@ class TableManager{
             cellEl.style.backgroundColor = color
         }
 
-        cellEl.addEventListener('pointerenter', ()=>this.#showInfoEl(cell.info, dm.getAtomData(atomic_number)))
+        cellEl.addEventListener('pointerenter', ()=>this.#showInfoEl(cell.info, dm.getAtomData(atomic_number),dm.getAtomInfo(atomic_number).status))
         
         this.#cellBox.append(t)
     }

@@ -11,11 +11,7 @@ const registerRepeat = document.getElementById("register-repeat");
 
 function showMessage(element, message, type = "error") {
     element.textContent = message;
-    element.classList.remove("success", "error");
-
-    if (message) {
-        element.classList.add(type);
-    }
+    element.classList.toggle("success", type === "success");
 }
 
 function normalizeEmail(value) {
@@ -62,6 +58,7 @@ registerForm.addEventListener("submit", async function (event) {
 
         dataService.addUser(user);
         dataService.setCurrentUser(user);
+        sessionStorage.setItem("chemistryBakery.justLoggedIn", "true");
         window.location.href = "home.html";
     } catch (error) {
         showMessage(registerMessage, error.message || "Не удалось создать аккаунт.");
@@ -107,6 +104,7 @@ loginForm.addEventListener("submit", async function (event) {
         }
 
         dataService.setCurrentUser(user);
+        sessionStorage.setItem("chemistryBakery.justLoggedIn", "true");
         window.location.href = "home.html";
     } catch (error) {
         showMessage(loginMessage, error.message || "Не удалось выполнить вход.");

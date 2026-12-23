@@ -438,6 +438,18 @@ body {
     font-size: 10px;
     font-weight: 600;
 }
+.element-lock-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    padding: 8px;
+    border-radius: 6px;
+    color: var(--success-color, #865858);
+    background: var(--success-soft, #f4eded);
+    font-size: 10px;
+    font-weight: 600;
+}
 
 .status-mark {
     width: 6px;
@@ -676,6 +688,10 @@ body {
     }
 
     .element-unlock-status {
+        margin-top: 8px;
+        padding: 6px;
+    }
+    .element-lock-status{
         margin-top: 8px;
         padding: 6px;
     }

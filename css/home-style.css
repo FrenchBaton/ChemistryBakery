@@ -1462,3 +1462,50 @@ input {
     }
 
 }
+
+
+.logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 11px 16px;
+
+    background: #FFF5F5;
+    color: #D46B78;
+
+    border: 1px solid #F5DDE1;
+    border-radius: 12px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.logout-button span {
+    font-size: 17px;
+}
+
+.logout-button:hover {
+    background: #FCE8EB;
+    border-color: #E9BBC3;
+    transform: translateY(-1px);
+}
+
+.form-buttons{
+    display: flex;
+    gap: 1em;
+    align-items: stretch;
+}
+
+.form-buttons button {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    justify-content: center;
+    white-space: nowrap;
+}
