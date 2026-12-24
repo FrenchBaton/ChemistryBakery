@@ -7,7 +7,7 @@ dm.ready.then(() => {
 });
 
 window.addEventListener('storage', (e) =>{
-  if(e.key == atomsInf){
+  if(e.key == chemistryBakery.users){
     tm.renderCells(dm.getAtomInfoAll())
   }
 });

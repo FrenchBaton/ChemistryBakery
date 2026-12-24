@@ -11,6 +11,130 @@ class UserInfo {
         this.gen = "none";
     }
 }
+class UserAtomsInfo {
+    constructor() {
+        this.infoAtoms = [
+            { atomic_number: 1, status: false },
+            { atomic_number: 2, status: false },
+            { atomic_number: 3, status: false },
+            { atomic_number: 4, status: false },
+            { atomic_number: 5, status: false },
+            { atomic_number: 6, status: false },
+            { atomic_number: 7, status: false },
+            { atomic_number: 8, status: false },
+            { atomic_number: 9, status: false },
+            { atomic_number: 10, status: false },
+            { atomic_number: 11, status: false },
+            { atomic_number: 12, status: false },
+            { atomic_number: 13, status: false },
+            { atomic_number: 14, status: false },
+            { atomic_number: 15, status: false },
+            { atomic_number: 16, status: false },
+            { atomic_number: 17, status: false },
+            { atomic_number: 18, status: false },
+            { atomic_number: 19, status: false },
+            { atomic_number: 20, status: false },
+            { atomic_number: 21, status: false },
+            { atomic_number: 22, status: false },
+            { atomic_number: 23, status: false },
+            { atomic_number: 24, status: false },
+            { atomic_number: 25, status: false },
+            { atomic_number: 26, status: false },
+            { atomic_number: 27, status: false },
+            { atomic_number: 28, status: false },
+            { atomic_number: 29, status: false },
+            { atomic_number: 30, status: false },
+            { atomic_number: 31, status: false },
+            { atomic_number: 32, status: false },
+            { atomic_number: 33, status: false },
+            { atomic_number: 34, status: false },
+            { atomic_number: 35, status: false },
+            { atomic_number: 36, status: false },
+            { atomic_number: 37, status: false },
+            { atomic_number: 38, status: false },
+            { atomic_number: 39, status: false },
+            { atomic_number: 40, status: false },
+            { atomic_number: 41, status: false },
+            { atomic_number: 42, status: false },
+            { atomic_number: 43, status: false },
+            { atomic_number: 44, status: false },
+            { atomic_number: 45, status: false },
+            { atomic_number: 46, status: false },
+            { atomic_number: 47, status: false },
+            { atomic_number: 48, status: false },
+            { atomic_number: 49, status: false },
+            { atomic_number: 50, status: false },
+            { atomic_number: 51, status: false },
+            { atomic_number: 52, status: false },
+            { atomic_number: 53, status: false },
+            { atomic_number: 54, status: false },
+            { atomic_number: 55, status: false },
+            { atomic_number: 56, status: false },
+            { atomic_number: 57, status: false },
+            { atomic_number: 58, status: false },
+            { atomic_number: 59, status: false },
+            { atomic_number: 60, status: false },
+            { atomic_number: 61, status: false },
+            { atomic_number: 62, status: false },
+            { atomic_number: 63, status: false },
+            { atomic_number: 64, status: false },
+            { atomic_number: 65, status: false },
+            { atomic_number: 66, status: false },
+            { atomic_number: 67, status: false },
+            { atomic_number: 68, status: false },
+            { atomic_number: 69, status: false },
+            { atomic_number: 70, status: false },
+            { atomic_number: 71, status: false },
+            { atomic_number: 72, status: false },
+            { atomic_number: 73, status: false },
+            { atomic_number: 74, status: false },
+            { atomic_number: 75, status: false },
+            { atomic_number: 76, status: false },
+            { atomic_number: 77, status: false },
+            { atomic_number: 78, status: false },
+            { atomic_number: 79, status: false },
+            { atomic_number: 80, status: false },
+            { atomic_number: 81, status: false },
+            { atomic_number: 82, status: false },
+            { atomic_number: 83, status: false },
+            { atomic_number: 84, status: false },
+            { atomic_number: 85, status: false },
+            { atomic_number: 86, status: false },
+            { atomic_number: 87, status: false },
+            { atomic_number: 88, status: false },
+            { atomic_number: 89, status: false },
+            { atomic_number: 90, status: false },
+            { atomic_number: 91, status: false },
+            { atomic_number: 92, status: false },
+            { atomic_number: 93, status: false },
+            { atomic_number: 94, status: false },
+            { atomic_number: 95, status: false },
+            { atomic_number: 96, status: false },
+            { atomic_number: 97, status: false },
+            { atomic_number: 98, status: false },
+            { atomic_number: 99, status: false },
+            { atomic_number: 100, status: false },
+            { atomic_number: 101, status: false },
+            { atomic_number: 102, status: false },
+            { atomic_number: 103, status: false },
+            { atomic_number: 104, status: false },
+            { atomic_number: 105, status: false },
+            { atomic_number: 106, status: false },
+            { atomic_number: 107, status: false },
+            { atomic_number: 108, status: false },
+            { atomic_number: 109, status: false },
+            { atomic_number: 110, status: false },
+            { atomic_number: 111, status: false },
+            { atomic_number: 112, status: false },
+            { atomic_number: 113, status: false },
+            { atomic_number: 114, status: false },
+            { atomic_number: 115, status: false },
+            { atomic_number: 116, status: false },
+            { atomic_number: 117, status: false },
+            { atomic_number: 118, status: false }
+        ];
+    }
+}
 
 class User {
     constructor(displayName, email) {
@@ -24,6 +148,7 @@ class User {
         this.passwordHash = "";
         this.createdAt = new Date().toISOString();
         this.userInfo = new UserInfo();
+        this.userAtomsInfo = new UserAtomsInfo();
     }
 }
 
@@ -163,6 +288,50 @@ const dataService = {
         const id = sessionStorage.getItem(SESSION_KEY);
         if (!id) return null;
         return this.getUserById(id) || null;
+    },
+
+    getAtomicInfo() {
+        const currentUser = this.getCurrentUser();
+        if (!currentUser) return null;
+
+        // Поддержка старых аккаунтов, у которых ещё нет userAtomsInfo
+        // if (!currentUser.userAtomsInfo) {
+        //     currentUser.userAtomsInfo = new UserAtomsInfo();
+        //     this.save(currentUser);
+        // }
+
+        return currentUser.userAtomsInfo.infoAtoms;
+    },
+
+    setAtomicStatusAll(allInf) {
+        const currentUser = this.getCurrentUser();
+        if (!currentUser) return false;
+
+        if (!currentUser.userAtomsInfo) {
+            currentUser.userAtomsInfo = new UserAtomsInfo();
+        }
+
+        currentUser.userAtomsInfo.infoAtoms = allInf;
+        this.save(currentUser);
+        return true;
+    },
+
+    setAtomicStatus(atomicNumber, status) {
+        const currentUser = this.getCurrentUser();
+        if (!currentUser) return false;
+
+        if (!currentUser.userAtomsInfo) {
+            currentUser.userAtomsInfo = new UserAtomsInfo();
+        }
+
+        const atom = currentUser.userAtomsInfo.infoAtoms.find(
+            item => item.atomic_number === Number(atomicNumber)
+        );
+        if (!atom) return false;
+
+        atom.status = Boolean(status);
+        this.save(currentUser);
+        return true;
     },
 
     logout() {

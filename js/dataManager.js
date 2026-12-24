@@ -30,22 +30,23 @@ class DataManager{
     });
   }
   #fillAtomInfo(){
-    this.#atomsInf = []
-    this.#atoms.forEach(atom => {
-      this.#atomsInf.push({atomic_number:(atom.atomic_number), status:false})
-    });
+    this.#atomsInf = dataService.getAtomicInfo()
+    // this.#atoms.forEach(atom => {
+    //   this.#atomsInf.push({atomic_number:(atom.atomic_number), status:false})
+    // });
   }
 
   async open(){
     console.log("DataManager: open")
     this.#atoms = JSON.parse(localStorage.getItem('atoms'))
-    this.#atomsInf = JSON.parse(localStorage.getItem('atomsInf'))
+    this.#fillAtomInfo()
+    // this.#atomsInf = JSON.parse(localStorage.getItem('atomsInf'))
     
     if ((this.#atoms == undefined)/*||((this.#atomsInf == undefined))*/) {
       console.log("DataManager: getFromApi")
       
       await this.#getFromApiAll()
-      this.#fillAtomInfo()
+      // this.#fillAtomInfo()
       this.save()
     }
     console.log("DataManager: all datas here")
@@ -53,7 +54,7 @@ class DataManager{
   
   save(){
     localStorage.setItem('atoms', JSON.stringify(this.#atoms))
-    localStorage.setItem('atomsInf', JSON.stringify(this.#atomsInf))
+    // localStorage.setItem('atomsInf', JSON.stringify(this.#atomsInf))
   }
   showConsole(){
     console.log("DataManager:",this.#atoms)
@@ -63,6 +64,8 @@ class DataManager{
     // console.log(atomic_number)
     // console.log(upd)
     this.#atomsInf[upd].status = true
+    // dataService.setAtomicStatus(upd, true)
+    dataService.setAtomicStatusAll(this.#atomsInf)
     this.save()
     console.log("DataManager: update status info:",this.#atomsInf[upd])
   }
